@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing Price Estimator · Jay Desai</title>
+<meta name="description" content="OLS and Ridge regression on 2,000 US listings across real neighborhoods (Beverly Hills, Austin Heights, Denver Park, Chicago North) with pandas-based benchmarking.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Housing Price Estimator · Jay Desai">
+<meta property="og:description" content="OLS and Ridge regression on 2,000 US listings across real neighborhoods (Beverly Hills, Austin Heights, Denver Park, Chicago North) with pandas-based benchmarking.">
+<meta property="og:image" content="https://jayd409.github.io/projects/housing-price-estimator/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/housing-price-estimator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #FB923C; --accent-dim: #FB923C22; --accent-line: #FB923C55; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 10 / 19</span></div>
+      <h1>Housing Price Estimator</h1>
+      <p class="lede">OLS and Ridge regression on 2,000 US listings across real neighborhoods (Beverly Hills, Austin Heights, Denver Park, Chicago North) with pandas-based benchmarking.</p>
+      <div class="stack"><span>Python</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/housing-price-estimator" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Price Distribution" width="1200" height="800">
+      <figcaption>Price Distribution</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>What factors drive home prices and which markets are over/undervalued?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">0.561</div><div class="kpi-lbl">Linear R²</div></div><div class="kpi"><div class="kpi-val">0.561</div><div class="kpi-lbl">Ridge R²</div></div><div class="kpi"><div class="kpi-val">$341,571</div><div class="kpi-lbl">RMSE</div></div><div class="kpi"><div class="kpi-val">0.540</div><div class="kpi-lbl">CV Mean R²</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>2,000 US listings across real neighborhood names</li><li>Price ranges: Luxury $800K-$2M, Mid-Range $300K-$600K, Economy $80K-$200K</li><li>OLS and Ridge regression with cross-validation</li><li>pandas analysis: avg price by neighborhood, bedroom count, price segments</li><li>Feature importance: SqFt, neighborhood, age, garage</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Price Distribution" loading="lazy"><figcaption>Price Distribution</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Price by Region" loading="lazy"><figcaption>Price by Region</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Predictions" loading="lazy"><figcaption>Predictions</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Residuals" loading="lazy"><figcaption>Residuals</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/housing-price-estimator.git
+cd housing-price-estimator
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../healthcare-triage-prediction/"><span>← Previous</span>Healthcare Triage Prediction</a>
+    <a href="../hr-attrition-dashboard/" class="next"><span>Next →</span>HR Attrition Dashboard</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Demand Forecaster · Jay Desai</title>
+<meta name="description" content="SKU-level inventory analytics for real product categories — Electronics peak Nov-Dec, Clothing peaks Apr/Sep — with SQL reorder calculations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inventory Demand Forecaster · Jay Desai">
+<meta property="og:description" content="SKU-level inventory analytics for real product categories — Electronics peak Nov-Dec, Clothing peaks Apr/Sep — with SQL reorder calculations.">
+<meta property="og:image" content="https://jayd409.github.io/projects/inventory-demand-forecaster/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/inventory-demand-forecaster/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #2DD4BF; --accent-dim: #2DD4BF22; --accent-line: #2DD4BF55; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Operations</span><span class="num">Project 12 / 19</span></div>
+      <h1>Inventory Demand Forecaster</h1>
+      <p class="lede">SKU-level inventory analytics for real product categories — Electronics peak Nov-Dec, Clothing peaks Apr/Sep — with SQL reorder calculations.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/inventory-demand-forecaster" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Top 5 SKU Trends" width="1200" height="800">
+      <figcaption>Top 5 SKU Trends</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>How much inventory should we hold by category to balance stockout risk and working capital?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">24</div><div class="kpi-lbl">SKUs Needing Reorder</div></div><div class="kpi"><div class="kpi-val">CLTH-003</div><div class="kpi-lbl">Highest Risk SKU</div></div><div class="kpi"><div class="kpi-val">25</div><div class="kpi-lbl">Total SKUs</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>Real categories: Electronics, Clothing, Food, Health, Home</li><li>Electronics 2x demand in Nov-Dec; Clothing peak Apr &amp; Sep</li><li>SQL: stock vs demand, SKUs needing reorder, revenue by category</li><li>Safety stock = 1.5x lead time demand</li><li>Forecast vs actual with stockout risk scoring</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Top 5 SKU Trends" loading="lazy"><figcaption>Top 5 SKU Trends</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Revenue by Category" loading="lazy"><figcaption>Revenue by Category</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Stockout Risk" loading="lazy"><figcaption>Stockout Risk</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Seasonal Demand Heatmap" loading="lazy"><figcaption>Seasonal Demand Heatmap</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Stock vs Demand" loading="lazy"><figcaption>Stock vs Demand</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Forecast vs Actual" loading="lazy"><figcaption>Forecast vs Actual</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/inventory-demand-forecaster.git
+cd inventory-demand-forecaster
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../hr-attrition-dashboard/"><span>← Previous</span>HR Attrition Dashboard</a>
+    <a href="../nlp-document-pipeline/" class="next"><span>Next →</span>NLP Document Pipeline</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

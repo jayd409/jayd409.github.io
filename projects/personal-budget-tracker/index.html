@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Budget Tracker · Jay Desai</title>
+<meta name="description" content="18-month tracker using BLS Consumer Expenditure Survey 2022-2023 averages — Housing $1,885/mo, Food $779/mo — with EWMA forecasting and z-score anomalies.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Budget Tracker · Jay Desai">
+<meta property="og:description" content="18-month tracker using BLS Consumer Expenditure Survey 2022-2023 averages — Housing $1,885/mo, Food $779/mo — with EWMA forecasting and z-score anomalies.">
+<meta property="og:image" content="https://jayd409.github.io/projects/personal-budget-tracker/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/personal-budget-tracker/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #4ADE80; --accent-dim: #4ADE8022; --accent-line: #4ADE8055; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Finance</span><span class="num">Project 15 / 19</span></div>
+      <h1>Personal Budget Tracker</h1>
+      <p class="lede">18-month tracker using BLS Consumer Expenditure Survey 2022-2023 averages — Housing $1,885/mo, Food $779/mo — with EWMA forecasting and z-score anomalies.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/personal-budget-tracker" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Monthly Income vs Expenses" width="1200" height="800">
+      <figcaption>Monthly Income vs Expenses</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>How much should we budget monthly and can we identify unusual spending patterns?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">$2286</div><div class="kpi-lbl">Avg Monthly Savings</div></div><div class="kpi"><div class="kpi-val">33.6%</div><div class="kpi-lbl">Savings Rate</div></div><div class="kpi"><div class="kpi-val">5</div><div class="kpi-lbl">Unusual Transactions</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>BLS survey data: Housing $1,885/mo, Food $779/mo, Transport $914/mo</li><li>Income: $6,000-$7,500/mo (Binghamton NY adjusted)</li><li>EWMA-based 3-month budget forecast</li><li>Seasonal patterns: winter heating, December holiday spending spike</li><li>SQL: monthly income vs expenses, savings rate, category drill-down</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Monthly Income vs Expenses" loading="lazy"><figcaption>Monthly Income vs Expenses</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Spending Breakdown" loading="lazy"><figcaption>Spending Breakdown</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Savings Rate Trend" loading="lazy"><figcaption>Savings Rate Trend</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Category Trends" loading="lazy"><figcaption>Category Trends</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="3-Month Forecast" loading="lazy"><figcaption>3-Month Forecast</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Unusual Transactions" loading="lazy"><figcaption>Unusual Transactions</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/personal-budget-tracker.git
+cd personal-budget-tracker
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../operations-analytics-dashboard/"><span>← Previous</span>Operations Analytics Dashboard</a>
+    <a href="../restaurant-profitability-analyzer/" class="next"><span>Next →</span>Restaurant Profitability Analyzer</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

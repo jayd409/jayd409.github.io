@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Attrition Dashboard · Jay Desai</title>
+<meta name="description" content="People analytics using IBM HR Analytics dataset benchmarks on 2,000 employees — Sales 26% attrition, overtime as #1 driver at 53% vs 10%.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HR Attrition Dashboard · Jay Desai">
+<meta property="og:description" content="People analytics using IBM HR Analytics dataset benchmarks on 2,000 employees — Sales 26% attrition, overtime as #1 driver at 53% vs 10%.">
+<meta property="og:image" content="https://jayd409.github.io/projects/hr-attrition-dashboard/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/hr-attrition-dashboard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #C084FC; --accent-dim: #C084FC22; --accent-line: #C084FC55; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Analytics</span><span class="num">Project 11 / 19</span></div>
+      <h1>HR Attrition Dashboard</h1>
+      <p class="lede">People analytics using IBM HR Analytics dataset benchmarks on 2,000 employees — Sales 26% attrition, overtime as #1 driver at 53% vs 10%.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/hr-attrition-dashboard" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Attrition Rate by Department" width="1200" height="800">
+      <figcaption>Attrition Rate by Department</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which employees are most likely to leave and what factors drive attrition?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">22.4%</div><div class="kpi-lbl">Attrition Rate</div></div><div class="kpi"><div class="kpi-val">77.6%</div><div class="kpi-lbl">Model Accuracy</div></div><div class="kpi"><div class="kpi-val">Overtime hours</div><div class="kpi-lbl">Top Driver</div></div><div class="kpi"><div class="kpi-val">2000</div><div class="kpi-lbl">Total Employees</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>IBM HR Analytics benchmarks: 22% overall attrition</li><li>Sales 26% attrition, R&amp;D 17%, HR 19%</li><li>Overtime workers: 53% attrition vs 10% without — 5.3x risk multiplier</li><li>Job satisfaction &lt;3/5 correlates with 4.2x attrition risk</li><li>SQL: attrition rate by dept, level, salary vs attrition</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Attrition Rate by Department" loading="lazy"><figcaption>Attrition Rate by Department</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Satisfaction vs Attrition" loading="lazy"><figcaption>Satisfaction vs Attrition</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Age Distribution" loading="lazy"><figcaption>Age Distribution</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Overtime Hours Impact" loading="lazy"><figcaption>Overtime Hours Impact</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Salary Distribution by Level" loading="lazy"><figcaption>Salary Distribution by Level</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/hr-attrition-dashboard.git
+cd hr-attrition-dashboard
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../housing-price-estimator/"><span>← Previous</span>Housing Price Estimator</a>
+    <a href="../inventory-demand-forecaster/" class="next"><span>Next →</span>Inventory Demand Forecaster</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

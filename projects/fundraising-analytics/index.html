@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundraising Analytics · Jay Desai</title>
+<meta name="description" content="Nonprofit donor analytics using AFP Fundraising Effectiveness Report benchmarks — $137 avg donation, 45.5% donor retention — with RFM segmentation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fundraising Analytics · Jay Desai">
+<meta property="og:description" content="Nonprofit donor analytics using AFP Fundraising Effectiveness Report benchmarks — $137 avg donation, 45.5% donor retention — with RFM segmentation.">
+<meta property="og:image" content="https://jayd409.github.io/projects/fundraising-analytics/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/fundraising-analytics/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #34D399; --accent-dim: #34D39922; --accent-line: #34D39955; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Finance</span><span class="num">Project 07 / 19</span></div>
+      <h1>Fundraising Analytics</h1>
+      <p class="lede">Nonprofit donor analytics using AFP Fundraising Effectiveness Report benchmarks — $137 avg donation, 45.5% donor retention — with RFM segmentation.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/fundraising-analytics" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Monthly Donation Trend" width="1200" height="800">
+      <figcaption>Monthly Donation Trend</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which donors have highest lifetime value and when should we target them for appeals?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">$44,770,379</div><div class="kpi-lbl">Total Raised</div></div><div class="kpi"><div class="kpi-val">61.7%</div><div class="kpi-lbl">Avg Retention</div></div><div class="kpi"><div class="kpi-val">389</div><div class="kpi-lbl">Lapsed Donors</div></div><div class="kpi"><div class="kpi-val">2500</div><div class="kpi-lbl">Total Donors</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>AFP benchmark: $137 avg individual donation</li><li>Donor retention ~45.5% year-over-year (AFP 2023)</li><li>December gives ~30% of annual donations</li><li>RFM segmentation: Champions, Loyal, At-Risk, Lapsed</li><li>SQL: donations by year, top donors, cohort retention</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Monthly Donation Trend" loading="lazy"><figcaption>Monthly Donation Trend</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Campaign Performance" loading="lazy"><figcaption>Campaign Performance</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Donor Segment Distribution" loading="lazy"><figcaption>Donor Segment Distribution</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Annual Retention Rate" loading="lazy"><figcaption>Annual Retention Rate</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Acquisition Channel Breakdown" loading="lazy"><figcaption>Acquisition Channel Breakdown</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Revenue Share by Donor Type" loading="lazy"><figcaption>Revenue Share by Donor Type</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/fundraising-analytics.git
+cd fundraising-analytics
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../flight-price-analyzer/"><span>← Previous</span>Flight Price Analyzer</a>
+    <a href="../healthcare-readmission-predictor/" class="next"><span>Next →</span>Healthcare Readmission Predictor</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

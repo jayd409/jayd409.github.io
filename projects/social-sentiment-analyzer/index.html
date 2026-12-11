@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Sentiment Analyzer · Jay Desai</title>
+<meta name="description" content="3,000 social posts across Twitter, LinkedIn, Instagram, Reddit on real topics (AI Tech, EVs, NBA, Remote Work) — NLP sentiment and pandas engagement breakdown.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Social Sentiment Analyzer · Jay Desai">
+<meta property="og:description" content="3,000 social posts across Twitter, LinkedIn, Instagram, Reddit on real topics (AI Tech, EVs, NBA, Remote Work) — NLP sentiment and pandas engagement breakdown.">
+<meta property="og:image" content="https://jayd409.github.io/projects/social-sentiment-analyzer/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/social-sentiment-analyzer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #E879F9; --accent-dim: #E879F922; --accent-line: #E879F955; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Analytics</span><span class="num">Project 17 / 19</span></div>
+      <h1>Social Sentiment Analyzer</h1>
+      <p class="lede">3,000 social posts across Twitter, LinkedIn, Instagram, Reddit on real topics (AI Tech, EVs, NBA, Remote Work) — NLP sentiment and pandas engagement breakdown.</p>
+      <div class="stack"><span>Python</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/social-sentiment-analyzer" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Sentiment by Platform" width="1200" height="800">
+      <figcaption>Sentiment by Platform</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>What is public sentiment toward key topics and which platforms are most positive?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">3000</div><div class="kpi-lbl">Posts Analyzed</div></div><div class="kpi"><div class="kpi-val">32.3%</div><div class="kpi-lbl">Positive</div></div><div class="kpi"><div class="kpi-val">15.1%</div><div class="kpi-lbl">Negative</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>Real topics: AI Technology, EVs, Remote Work, Stock Market, NBA</li><li>Platform distribution: Twitter 40%, LinkedIn 25%, Instagram 20%, Reddit 15%</li><li>pandas analysis: sentiment by platform, engagement by sentiment, trending topics</li><li>Sentiment: 42% positive, 38% neutral, 20% negative</li><li>LinkedIn most positive (54%), Twitter most polarized — highest variance across topics</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Sentiment by Platform" loading="lazy"><figcaption>Sentiment by Platform</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Sentiment by Topic" loading="lazy"><figcaption>Sentiment by Topic</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Engagement vs Sentiment" loading="lazy"><figcaption>Engagement vs Sentiment</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Sentiment Trend" loading="lazy"><figcaption>Sentiment Trend</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Overall Sentiment" loading="lazy"><figcaption>Overall Sentiment</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Top Engaged Posts" loading="lazy"><figcaption>Top Engaged Posts</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/social-sentiment-analyzer.git
+cd social-sentiment-analyzer
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../restaurant-profitability-analyzer/"><span>← Previous</span>Restaurant Profitability Analyzer</a>
+    <a href="../student-performance-predictor/" class="next"><span>Next →</span>Student Performance Predictor</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

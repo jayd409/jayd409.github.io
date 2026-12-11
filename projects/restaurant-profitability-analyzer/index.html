@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Profitability Analyzer · Jay Desai</title>
+<meta name="description" content="2-year casual dining analysis with 28 real menu items, industry food cost margins (Steak 35-40%, Pasta 22-28%), and Fri-Sat 40% cover premium.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Restaurant Profitability Analyzer · Jay Desai">
+<meta property="og:description" content="2-year casual dining analysis with 28 real menu items, industry food cost margins (Steak 35-40%, Pasta 22-28%), and Fri-Sat 40% cover premium.">
+<meta property="og:image" content="https://jayd409.github.io/projects/restaurant-profitability-analyzer/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/restaurant-profitability-analyzer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #FDBA74; --accent-dim: #FDBA7422; --accent-line: #FDBA7455; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Finance</span><span class="num">Project 16 / 19</span></div>
+      <h1>Restaurant Profitability Analyzer</h1>
+      <p class="lede">2-year casual dining analysis with 28 real menu items, industry food cost margins (Steak 35-40%, Pasta 22-28%), and Fri-Sat 40% cover premium.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/restaurant-profitability-analyzer" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Daily Revenue Trend" width="1200" height="800">
+      <figcaption>Daily Revenue Trend</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which menu items drive profitability and when should we adjust pricing?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">$15496</div><div class="kpi-lbl">Avg Daily Revenue</div></div><div class="kpi"><div class="kpi-val">ITEM031</div><div class="kpi-lbl">Top Item</div></div><div class="kpi"><div class="kpi-val">75.3%</div><div class="kpi-lbl">Avg Margin</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>28 real menu items: burgers $13-19, steaks $35-46, pasta $15-22</li><li>Industry food cost margins: steak 35-40%, pasta 22-28%</li><li>Fri-Sat covers 40% higher than weekdays (industry norm)</li><li>SQL: revenue by day, top 10 items, margin by category</li><li>4-week demand forecast for top items</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Daily Revenue Trend" loading="lazy"><figcaption>Daily Revenue Trend</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Top 10 Items by Revenue" loading="lazy"><figcaption>Top 10 Items by Revenue</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Margin vs Volume" loading="lazy"><figcaption>Margin vs Volume</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Revenue by Day of Week" loading="lazy"><figcaption>Revenue by Day of Week</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Category Revenue Share" loading="lazy"><figcaption>Category Revenue Share</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="4-Week Demand Forecast" loading="lazy"><figcaption>4-Week Demand Forecast</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/restaurant-profitability-analyzer.git
+cd restaurant-profitability-analyzer
+pip install pandas numpy matplotlib seaborn
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../personal-budget-tracker/"><span>← Previous</span>Personal Budget Tracker</a>
+    <a href="../social-sentiment-analyzer/" class="next"><span>Next →</span>Social Sentiment Analyzer</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

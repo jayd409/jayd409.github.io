@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jay Desai — Business Analyst</title>
-  <meta name="description" content="Jay Desai — Business Analyst. MS Information Systems, Binghamton University. Requirements gathering, stakeholder communication, process improvement, Python, SQL, Power BI, Oracle Cloud." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Jay Desai — Business Analyst. 19 working analytics and machine-learning projects with live dashboards, results and code. MS Information Systems, Binghamton University." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -442,6 +443,9 @@
       .hero-name { letter-spacing: -2px; }
       .proj-grid { grid-template-columns: 1fr; }
     }
+      .pc-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pc-live { display: inline-flex; align-items: center; gap: 6px; font-size: .7rem; font-weight: 600; color: #4ADE80; letter-spacing: .02em; }
+    .pc-live i { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74,222,128,.18); }
   </style>
 </head>
 <body>
@@ -452,11 +456,8 @@
 <nav id="nav">
   <div class="nav-brand">Jay Desai</div>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
   <a href="#contact" class="nav-hire">Contact Me</a>
@@ -467,11 +468,8 @@
 
 <div id="nav-overlay">
   <button class="overlay-close" onclick="toggleNav()">✕</button>
-  <a href="#about"      onclick="toggleNav()">About</a>
-  <a href="#experience" onclick="toggleNav()">Experience</a>
-  <a href="#education"  onclick="toggleNav()">Education</a>
-  <a href="#skills"     onclick="toggleNav()">Skills</a>
   <a href="#projects"   onclick="toggleNav()">Projects</a>
+  <a href="#education"  onclick="toggleNav()">Education</a>
   <a href="#contact"    onclick="toggleNav()">Contact</a>
   <a href="#contact" class="btn-primary" style="margin-top:8px" onclick="toggleNav()">Contact Me</a>
 </div>
@@ -485,14 +483,14 @@
   <h2 class="hero-tagline fade">Business Analyst & Data Professional.</h2>
 
   <p class="hero-bio fade">
-    From Mumbai to New York — five years helping teams cut through complexity. I define what needs
-    to be built, find what the data actually says, and bridge the gap between business stakeholders
-    and engineering teams. MS in Information Systems, Binghamton University.
+    I find what the data actually says and turn it into decisions people can act on. Below are
+    19 working analytics and machine-learning projects. Open any one to see the business question,
+    the results and the code. MS in Information Systems, Binghamton University.
   </p>
 
   <div class="hero-btns fade">
     <a href="#projects" class="btn-primary">
-      View My Work
+      View Projects
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
     <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" class="btn-secondary">
@@ -504,138 +502,20 @@
   </div>
 </section>
 
-<!-- ══ ABOUT ══ -->
-<div class="s-full" id="about">
-  <div class="s-full-inner">
-    <div class="eyebrow fade">About</div>
-    <h2 class="sec-title fade">Bridging Business<br>and Technology.</h2>
-    <p class="sec-sub fade">I don't just analyze data — I translate it into decisions. Across banking, digital consulting, and research, every role has sharpened my ability to align stakeholders, define requirements, and drive measurable business outcomes.</p>
-    <div class="bento">
-      <div class="bc span2 fade-s">
-        <div class="bl">Core Competencies</div>
-        <div class="bv" style="margin-bottom:10px">What I bring to every Business Analyst role</div>
-        <div class="bt">
-          <span class="btag">Requirements Gathering</span>
-          <span class="btag">Stakeholder Communication</span>
-          <span class="btag">Process Improvement</span>
-          <span class="btag">Data-Driven Decision Making</span>
-          <span class="btag">KPI Design &amp; Tracking</span>
-          <span class="btag">Agile / Scrum</span>
-          <span class="btag">SQL &amp; Python Analytics</span>
-          <span class="btag">Power BI &amp; Tableau</span>
-          <span class="btag">Oracle Cloud (OCI)</span>
-          <span class="btag">AML / KYC Compliance</span>
-          <span class="btag">Jira &amp; Confluence</span>
-          <span class="btag">Business Case Development</span>
-        </div>
-      </div>
-      <div class="bc fade-s">
-        <div class="bi">📍</div>
-        <div class="bl">Location</div>
-        <div class="bv">Binghamton, New York, USA</div>
-        <div class="bd">Originally from Mumbai, India.</div>
-      </div>
-      <div class="bc fade-s">
-        <div class="bi">📬</div>
-        <div class="bl">Contact</div>
-        <div class="bv"><a href="mailto:desai.p.jay@gmail.com">desai.p.jay@gmail.com</a></div>
-        <div class="bd"><a href="tel:6072968115">(607) 296-8115</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank">LinkedIn</a></div>
-      </div>
-    </div>
+<!-- ══ PROJECTS ══ -->
+<section class="section" id="projects">
+  <div class="eyebrow fade">Work</div>
+  <h2 class="sec-title fade">Projects.</h2>
+  <p class="sec-sub fade">Analytics, operations and machine-learning projects built in Python and SQL. Projects marked <strong style="color:var(--text)">Live demo</strong> open a full case study with results, charts and code.</p>
+  <div class="proj-filter fade">
+    <button class="fp on" onclick="filterP('all',this)">All Projects</button>
+    <button class="fp" onclick="filterP('analytics',this)">Analytics</button>
+    <button class="fp" onclick="filterP('ml',this)">ML &amp; Prediction</button>
+    <button class="fp" onclick="filterP('ops',this)">Operations</button>
+    <button class="fp" onclick="filterP('finance',this)">Finance</button>
+    <button class="fp" onclick="filterP('sports',this)">Sports</button>
   </div>
-</div>
-
-<!-- ══ EXPERIENCE ══ -->
-<section class="section" id="experience">
-  <div class="eyebrow fade">Career</div>
-  <h2 class="sec-title fade">5+ Years Building<br>Data-Driven Solutions.</h2>
-  <p class="sec-sub fade">From Mumbai to Binghamton — across banking, digital consulting, and academic research.</p>
-  <div class="timeline">
-
-    <div class="tl-entry fade">
-      <div class="tl-header">
-        <div>
-          <div class="tl-role">Research Intern</div>
-          <div class="tl-co">Binghamton University — Watson School of Engineering</div>
-        </div>
-        <div class="tl-meta">
-          <div class="tl-date">Aug 2025 – Nov 2025</div>
-          <div class="tl-loc">Binghamton, NY</div>
-        </div>
-      </div>
-      <ul class="tl-ul">
-        <li>Built a Python data pipeline to collect and process 24,000+ AI-generated conversations and 366,000+ news citations, enabling automated bias scoring and source credibility analysis at scale.</li>
-        <li>Evaluated political bias and credibility of news sources across OpenAI, Perplexity, and Google AI models — analyzing citation patterns and how each platform varies in source selection behaviour.</li>
-        <li>Identified heavy citation concentration effects where a small subset of sources dominated AI-generated citations, with limited correlation to source quality or credibility scores.</li>
-        <li>Applied large-scale data analysis, bias detection, and information retrieval techniques to study how AI platforms handle source diversity in search and citation tasks.</li>
-        <li>Documented research methodology and presented findings to faculty advisors, translating statistical outputs into structured reports for academic stakeholders.</li>
-      </ul>
-    </div>
-
-    <div class="tl-entry fade">
-      <div class="tl-header">
-        <div>
-          <div class="tl-role">Student Assistant</div>
-          <div class="tl-co">Binghamton University</div>
-        </div>
-        <div class="tl-meta">
-          <div class="tl-date">Nov 2023 – May 2025</div>
-          <div class="tl-loc">Binghamton, NY</div>
-        </div>
-      </div>
-      <ul class="tl-ul">
-        <li>Streamlined ticketing operations and service workflows, reducing average customer wait times by 45% through process redesign and improved queue management.</li>
-        <li>Identified operational bottlenecks by gathering requirements from internal stakeholder groups, proposed process improvements that were adopted by department leadership.</li>
-        <li>Coordinated end-to-end logistics and resource allocation for 20+ campus events, managing scheduling, vendor coordination, and post-event performance reporting.</li>
-        <li>Analyzed parking services data and automated reconciliation processes using Python scripts, improving data accuracy by 20% and eliminating manual errors.</li>
-        <li>Built and maintained operational dashboards tracking service KPIs, staff attendance, and incident resolution metrics used by supervisors for weekly review.</li>
-      </ul>
-    </div>
-
-    <div class="tl-entry fade">
-      <div class="tl-header">
-        <div>
-          <div class="tl-role">Associate Business Analyst</div>
-          <div class="tl-co">TSS Consultancy Pvt Ltd · Bank of Baroda</div>
-        </div>
-        <div class="tl-meta">
-          <div class="tl-date">Feb 2022 – Jan 2023</div>
-          <div class="tl-loc">India</div>
-        </div>
-      </div>
-      <ul class="tl-ul">
-        <li>Gathered and documented functional requirements from 8+ business stakeholders across finance, compliance, and operations — translating ambiguous needs into structured BRDs and user stories consumed directly by development teams.</li>
-        <li>Supported AML/KYC compliance processes by analyzing transaction monitoring data and documenting regulatory workflow requirements, directly contributing to 2 successful audit reviews.</li>
-        <li>Conducted market research and workflow analysis to identify operational trends and process gaps, providing strategic insights that shaped product prioritisation and system enhancement decisions.</li>
-        <li>Defined, tracked, and reported on 15+ KPIs across project portfolios, enabling data-backed executive decisions on resource allocation and project prioritisation.</li>
-        <li>Managed Agile sprint backlogs in Jira — writing acceptance criteria, facilitating grooming sessions, and coordinating UAT feedback cycles that reduced defect escape rates by 30%.</li>
-        <li>Coordinated end-user feedback workshops and led knowledge-transfer sessions on automation tools for 12+ team members, producing documentation adopted as project-wide standard references.</li>
-        <li>Collaborated with vendors and cross-functional teams to integrate new software tools, ensuring seamless transitions with minimal operational disruption.</li>
-      </ul>
-    </div>
-
-    <div class="tl-entry fade">
-      <div class="tl-header">
-        <div>
-          <div class="tl-role">Business Analyst</div>
-          <div class="tl-co">Secure Brand and Technologies</div>
-        </div>
-        <div class="tl-meta">
-          <div class="tl-date">Feb 2020 – Dec 2021</div>
-          <div class="tl-loc">Mumbai, India</div>
-        </div>
-      </div>
-      <ul class="tl-ul">
-        <li>Led requirements discovery for 6+ client digital transformation engagements — conducting stakeholder interviews, facilitating workshops, and producing functional specifications with a 92% requirements sign-off rate.</li>
-        <li>Designed and deployed CMS-based digital platforms enabling scalable operations and improved user engagement, reducing average manual processing steps by 35% across client deployments.</li>
-        <li>Analyzed client business workflows end-to-end to identify process gaps, producing structured as-is / to-be documentation that guided engineering design decisions.</li>
-        <li>Implemented CRM, payments, and analytics integrations aligned to client KPIs — improving customer data completeness by 28% and enabling real-time behavioural insights for marketing teams.</li>
-        <li>Optimised platform performance, accessibility, and SEO visibility across web deployments — reducing page load times by 40% and improving organic search rankings for 3 client properties.</li>
-        <li>Managed full project lifecycle from requirements through production deployment, serving as primary liaison between business stakeholders and engineering teams across concurrent projects.</li>
-      </ul>
-    </div>
-
-  </div>
+  <div class="proj-grid" id="proj-grid" style="margin-top:4px"></div>
 </section>
 
 <!-- ══ EDUCATION ══ -->
@@ -680,95 +560,6 @@
     </div>
   </div>
 </div>
-
-<!-- ══ CERTIFICATIONS ══ -->
-<section class="section" id="certifications">
-  <div class="eyebrow fade">Credentials</div>
-  <h2 class="sec-title fade">Certifications</h2>
-  <p class="sec-sub fade">Industry credentials across cloud infrastructure, data platforms, project management, and AI.</p>
-  <div class="certs">
-    <div class="cert-card fade"><div class="cert-ic">☁️</div><div><div class="cert-name">Oracle Data Platform 2025 Certified Foundations Associate</div><div class="cert-issuer">Oracle · Oct 2025</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">☁️</div><div><div class="cert-name">Oracle Cloud Infrastructure 2025 Certified Foundations Associate</div><div class="cert-issuer">Oracle · 2025</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">📋</div><div><div class="cert-name">Google Project Management: Specialization</div><div class="cert-issuer">Google · Apr 2025</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">📊</div><div><div class="cert-name">Google Business Intelligence Specialization</div><div class="cert-issuer">Google / Coursera</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">🤖</div><div><div class="cert-name">Generative AI for Project Managers</div><div class="cert-issuer">IBM / SkillUp EdTech</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">🤖</div><div><div class="cert-name">Generative AI for Business Intelligence (BI) Analysts Specialization</div><div class="cert-issuer">IBM / SkillUp EdTech</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">🤖</div><div><div class="cert-name">Generative AI for Customer Support Specialization</div><div class="cert-issuer">IBM / SkillUp EdTech</div></div></div>
-    <div class="cert-card fade"><div class="cert-ic">📈</div><div><div class="cert-name">Business Analysis &amp; Process Management</div><div class="cert-issuer">Coursera</div></div></div>
-  </div>
-</section>
-
-<!-- ══ SKILLS ══ -->
-<div class="s-full" id="skills">
-  <div class="s-full-inner">
-    <div class="eyebrow fade">Technical Stack</div>
-    <h2 class="sec-title fade">Skills &amp; Tools</h2>
-    <p class="sec-sub fade">The tools I use to move from business requirements to real, measurable outcomes.</p>
-    <div class="skills-grid" style="margin-top:40px">
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">🐍</div><div><div class="sk-name">Python</div><div class="sk-level">Expert</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="93%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">pandas</span><span class="sk-pill">numpy</span><span class="sk-pill">matplotlib</span><span class="sk-pill">sqlite3</span><span class="sk-pill">scikit-learn</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">🗄️</div><div><div class="sk-name">SQL</div><div class="sk-level">Expert</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="91%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">SQLite</span><span class="sk-pill">PostgreSQL</span><span class="sk-pill">Oracle DB</span><span class="sk-pill">Window Functions</span><span class="sk-pill">CTEs</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">📊</div><div><div class="sk-name">Power BI</div><div class="sk-level">Advanced</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="85%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">DAX</span><span class="sk-pill">Power Query</span><span class="sk-pill">Data Modeling</span><span class="sk-pill">KPI Dashboards</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">📈</div><div><div class="sk-name">Tableau</div><div class="sk-level">Advanced</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="81%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">Calculated Fields</span><span class="sk-pill">LOD Expressions</span><span class="sk-pill">Dashboards</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">📋</div><div><div class="sk-name">Excel</div><div class="sk-level">Advanced</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="88%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">Pivot Tables</span><span class="sk-pill">VLOOKUP</span><span class="sk-pill">Power Query</span><span class="sk-pill">Macros</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">☁️</div><div><div class="sk-name">Oracle Cloud (OCI)</div><div class="sk-level">Certified</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="80%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">OCI Certified</span><span class="sk-pill">Data Platform</span><span class="sk-pill">Cloud Analytics</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">🏃</div><div><div class="sk-name">Agile / Jira</div><div class="sk-level">Expert</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="90%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">Scrum</span><span class="sk-pill">Jira</span><span class="sk-pill">Sprint Planning</span><span class="sk-pill">Backlog Grooming</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">📝</div><div><div class="sk-name">Confluence</div><div class="sk-level">Proficient</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="78%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">BRDs</span><span class="sk-pill">Process Docs</span><span class="sk-pill">User Stories</span><span class="sk-pill">Wiki</span></div>
-      </div>
-      <div class="sk-card fade-s">
-        <div class="sk-top"><div class="sk-icon">📌</div><div><div class="sk-name">Business Analysis</div><div class="sk-level">Expert</div></div></div>
-        <div class="sk-bar-bg"><div class="sk-bar" style="width:0%" data-w="94%"></div></div>
-        <div class="sk-pills"><span class="sk-pill">Requirements</span><span class="sk-pill">KPI Design</span><span class="sk-pill">Process Mapping</span><span class="sk-pill">UAT</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PROJECTS ══ -->
-<section class="section" id="projects">
-  <div class="eyebrow fade">Work</div>
-  <h2 class="sec-title fade">Projects.</h2>
-  <p class="sec-sub fade">Real-world analytics, operations, and ML projects — each backed by SQLite and realistic datasets.</p>
-  <div class="proj-filter fade">
-    <button class="fp on" onclick="filterP('all',this)">All Projects</button>
-    <button class="fp" onclick="filterP('analytics',this)">Analytics</button>
-    <button class="fp" onclick="filterP('ml',this)">ML &amp; Prediction</button>
-    <button class="fp" onclick="filterP('ops',this)">Operations</button>
-    <button class="fp" onclick="filterP('finance',this)">Finance</button>
-    <button class="fp" onclick="filterP('sports',this)">Sports</button>
-  </div>
-  <div class="proj-grid" id="proj-grid" style="margin-top:4px"></div>
-</section>
 
 <!-- ══ CONTACT ══ -->
 <div class="s-full" id="contact">
@@ -830,6 +621,9 @@
 <script>
 const GH = 'https://github.com/jayd409';
 const BC = { analytics:'pb-an', ml:'pb-ml', ops:'pb-op', finance:'pb-fi', sports:'pb-sp' };
+// Projects with a live case-study page under /projects/<slug>/
+const LIVE = new Set(["agile-sprint-tracker", "ai-citation-bias-analyzer", "bank-process-automation-dashboard", "email-campaign-analytics", "energy-usage-forecaster", "flight-price-analyzer", "fundraising-analytics", "healthcare-readmission-predictor", "healthcare-triage-prediction", "housing-price-estimator", "hr-attrition-dashboard", "inventory-demand-forecaster", "nlp-document-pipeline", "operations-analytics-dashboard", "personal-budget-tracker", "restaurant-profitability-analyzer", "social-sentiment-analyzer", "student-performance-predictor", "supplier-risk-scorecard"]);
+const liveUrl = p => `projects/${p.slug}/`;
 
 const projects = [
   {
@@ -1013,18 +807,24 @@ function renderP(filter) {
     if (filter === 'sports')    return p.badge === 'sports';
     return true;
   });
+  // Live projects first, keeping the original order within each group.
+  list.sort((a, b) => (LIVE.has(b.slug) - LIVE.has(a.slug)) || (a.id - b.id));
   list.forEach(p => {
+    const live = LIVE.has(p.slug);
     const d = document.createElement('div');
     d.className = 'pc fade';
     d.innerHTML = `
       <div class="pc-bd">
-        <div class="pc-badge-row"><span class="pc-badge ${BC[p.badge]||'pb-an'}">${p.bl}</span></div>
+        <div class="pc-badge-row"><span class="pc-badge ${BC[p.badge]||'pb-an'}">${p.bl}</span>${live ? '<span class="pc-live"><i></i>Live demo</span>' : ''}</div>
         <div class="pc-title">${p.title}</div>
         <div class="pc-desc">${p.desc}</div>
       </div>
       <div class="pc-ft">
-        <button class="pc-btn" onclick="openM(${p.id})">Details</button>
-        <a class="pc-btn fill" href="${GH}/${p.slug}" target="_blank">View on GitHub →</a>
+        ${live
+          ? `<a class="pc-btn" href="${GH}/${p.slug}" target="_blank" rel="noopener">Code</a>
+        <a class="pc-btn fill" href="${liveUrl(p)}">View project →</a>`
+          : `<button class="pc-btn" onclick="openM(${p.id})">Details</button>
+        <a class="pc-btn fill" href="${GH}/${p.slug}" target="_blank" rel="noopener">View on GitHub →</a>`}
       </div>`;
     g.appendChild(d);
   });
@@ -1053,7 +853,8 @@ function openM(id) {
     <div class="modal-section-label">Database</div>
     <div class="modal-db-note"><p>Data is stored in a <strong>SQLite database</strong> (<code>outputs/data.db</code>) and queried with SQL as the primary analytics engine — demonstrating real Python + SQL workflows on realistic datasets.</p></div>
     <div class="modal-acts">
-      <a class="btn-primary" href="${GH}/${p.slug}" target="_blank" style="font-size:.81rem;padding:9px 18px">View on GitHub →</a>
+      ${LIVE.has(p.slug) ? `<a class="btn-primary" href="${liveUrl(p)}" style="font-size:.81rem;padding:9px 18px">View project →</a>` : ''}
+      <a class="btn-primary" href="${GH}/${p.slug}" target="_blank" rel="noopener" style="font-size:.81rem;padding:9px 18px">View on GitHub →</a>
       <button onclick="closeM()" style="padding:9px 18px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text2);cursor:pointer;font-size:.81rem">Close</button>
     </div>`;
   document.getElementById('modal-bg').classList.add('open');

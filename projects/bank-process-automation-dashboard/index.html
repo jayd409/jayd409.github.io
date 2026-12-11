@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Process Automation Dashboard · Jay Desai</title>
+<meta name="description" content="Operational analytics for 8,000 banking tickets — SLA compliance, escalation rates, and resolution time by priority and department, queried via SQL.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bank Process Automation Dashboard · Jay Desai">
+<meta property="og:description" content="Operational analytics for 8,000 banking tickets — SLA compliance, escalation rates, and resolution time by priority and department, queried via SQL.">
+<meta property="og:image" content="https://jayd409.github.io/projects/bank-process-automation-dashboard/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/bank-process-automation-dashboard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #38BDF8; --accent-dim: #38BDF822; --accent-line: #38BDF855; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Finance</span><span class="num">Project 03 / 19</span></div>
+      <h1>Bank Process Automation Dashboard</h1>
+      <p class="lede">Operational analytics for 8,000 banking tickets — SLA compliance, escalation rates, and resolution time by priority and department, queried via SQL.</p>
+      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/bank-process-automation-dashboard" target="_blank" rel="noopener">View source code ↗</a>
+        <a class="btn" href="summary.pdf" target="_blank" rel="noopener">1-page summary (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Monthly SLA Rate" width="1200" height="800">
+      <figcaption>Monthly SLA Rate</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which departments and ticket categories are missing SLA targets, and where should automation reduce resolution time?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">8,000</div><div class="kpi-lbl">Total Tickets</div></div><div class="kpi"><div class="kpi-val">97.9%</div><div class="kpi-lbl">SLA Rate</div></div><div class="kpi"><div class="kpi-val">28.0</div><div class="kpi-lbl">Avg Wait (hrs)</div></div><div class="kpi"><div class="kpi-val">38</div><div class="kpi-lbl">Escalations</div></div>
+  </section>
+
+  <section class="block">
+    <h2>What I built</h2>
+    <ul class="feats"><li>8,000 tickets across Loans, Fraud, Onboarding, and Payments departments</li><li>Overall SLA compliance ~78%; Priority 1 tickets miss SLA 3x more often than Priority 3</li><li>Escalation hotspots in Fraud and Onboarding for high-complexity issues</li><li>Avg resolution time 6.4 hrs; reducing escalations lifts SLA by ~12%</li><li>SQL: SLA rate by category, escalations by priority, avg resolution by department</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Results</h2>
+    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Monthly SLA Rate" loading="lazy"><figcaption>Monthly SLA Rate</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="SLA by Department" loading="lazy"><figcaption>SLA by Department</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Resolution Hours by Category" loading="lazy"><figcaption>Resolution Hours by Category</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Agent Satisfaction" loading="lazy"><figcaption>Agent Satisfaction</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Priority Distribution" loading="lazy"><figcaption>Priority Distribution</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Monthly Volume" loading="lazy"><figcaption>Monthly Volume</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/bank-process-automation-dashboard.git
+cd bank-process-automation-dashboard
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../ai-citation-bias-analyzer/"><span>← Previous</span>AI Citation Bias Analyzer</a>
+    <a href="../email-campaign-analytics/" class="next"><span>Next →</span>Email Campaign Analytics</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>
