@@ -28,10 +28,10 @@
 <main>
   <section class="hero">
     <div class="hero-text">
-      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 10 / 19</span></div>
+      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 11 / 24</span></div>
       <h1>Housing Price Estimator</h1>
       <p class="lede">What makes one house worth more than another? This project builds regression models that estimate home prices from location, size and income, and shows which factors carry the most weight.</p>
-      <div class="stack"><span>Python</span></div>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span></div>
       <div class="actions">
         <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
         <a class="btn" href="https://github.com/jayd409/housing-price-estimator" target="_blank" rel="noopener">View source code ↗</a>
@@ -46,22 +46,44 @@
 
   <section class="question">
     <div class="label">The business question</div>
-    <p>What factors drive home prices and which markets are over/undervalued?</p>
+    <p>What drives home prices, and how accurately can a simple model estimate them?</p>
   </section>
 
   <section class="kpis" aria-label="Headline results">
-    <div class="kpi"><div class="kpi-val">0.561</div><div class="kpi-lbl">Linear R²</div></div><div class="kpi"><div class="kpi-val">0.561</div><div class="kpi-lbl">Ridge R²</div></div><div class="kpi"><div class="kpi-val">$341,571</div><div class="kpi-lbl">RMSE</div></div><div class="kpi"><div class="kpi-val">0.540</div><div class="kpi-lbl">CV Mean R²</div></div>
+    <div class="kpi"><div class="kpi-val">0.896</div><div class="kpi-lbl">Linear R²</div></div><div class="kpi"><div class="kpi-val">0.896</div><div class="kpi-lbl">Ridge R²</div></div><div class="kpi"><div class="kpi-val">$105,572</div><div class="kpi-lbl">RMSE</div></div><div class="kpi"><div class="kpi-val">0.889</div><div class="kpi-lbl">CV Mean R²</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Simulates home sales in 15 US neighbourhoods grouped into four market tiers. Household income is generated independently, and price is built from location, income, size, age and amenities plus noise.</li><li>Fits ordinary least squares and ridge regression (closed form, NumPy) with one-hot market-tier features.</li><li>Evaluates on a held-out 20% and with cross-validation.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>5,000 simulated sales.</li><li>Test R² 0.8964 (OLS) and 0.8965 (ridge), with a cross-validated R² of 0.8895.</li><li>Test RMSE of about $105,572, against a median price of $750,600.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
   </section>
 
   <section class="block">
-    <h2>What I built</h2>
-    <ul class="feats"><li>2,000 US listings across real neighborhood names</li><li>Price ranges: Luxury $800K-$2M, Mid-Range $300K-$600K, Economy $80K-$200K</li><li>OLS and Ridge regression with cross-validation</li><li>pandas analysis: avg price by neighborhood, bedroom count, price segments</li><li>Feature importance: SqFt, neighborhood, age, garage</li></ul>
+    <h2>Under the hood</h2>
+    <p class="hint">Python from <code>src/ml_utils.py</code> in the repository.</p>
+    <pre class="code"><code>def linear_regression(X, y):
+    &quot;&quot;&quot;Fit linear regression using normal equations (OLS).&quot;&quot;&quot;
+    Xb = np.column_stack([np.ones(len(X)), X])
+    return np.linalg.lstsq(Xb, y, rcond=None)[0]</code></pre>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
-    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Price Distribution" loading="lazy"><figcaption>Price Distribution</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Price by Region" loading="lazy"><figcaption>Price by Region</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Predictions" loading="lazy"><figcaption>Predictions</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Residuals" loading="lazy"><figcaption>Residuals</figcaption></figure></div>
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/price_predictions.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>neighborhood</th><th>tier</th><th>bedrooms</th><th>bathrooms</th><th>sq_ft</th><th>house_age</th><th>has_garage</th></tr></thead><tbody><tr><td>Palo Alto</td><td>Luxury</td><td>4</td><td>1</td><td>2790</td><td>57</td><td>1</td></tr><tr><td>Nashville Hills</td><td>Affordable</td><td>4</td><td>3</td><td>2327</td><td>70</td><td>0</td></tr><tr><td>Portland Pearl</td><td>Mid-Range</td><td>3</td><td>2</td><td>1828</td><td>3</td><td>1</td></tr><tr><td>Dallas Park Cities</td><td>High-End</td><td>2</td><td>2.5</td><td>1229</td><td>38</td><td>1</td></tr><tr><td>Dallas Park Cities</td><td>High-End</td><td>3</td><td>1.5</td><td>1962</td><td>53</td><td>1</td></tr><tr><td>Atlanta Central</td><td>Affordable</td><td>5</td><td>2</td><td>2863</td><td>40</td><td>1</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Price Distribution" loading="lazy"><figcaption>Price Distribution</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Price vs Income" loading="lazy"><figcaption>Price vs Income</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Price by Region" loading="lazy"><figcaption>Price by Region</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Predictions" loading="lazy"><figcaption>Predictions</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Residuals" loading="lazy"><figcaption>Residuals</figcaption></figure></div>
     <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
   </section>
 

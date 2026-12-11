@@ -28,10 +28,10 @@
 <main>
   <section class="hero">
     <div class="hero-text">
-      <div class="crumbs"><span class="badge">Operations</span><span class="num">Project 01 / 19</span></div>
+      <div class="crumbs"><span class="badge">Operations</span><span class="num">Project 01 / 24</span></div>
       <h1>Agile Sprint Tracker</h1>
       <p class="lede">Every product team has more ideas than time. This tool takes a messy backlog of user stories, scores each one by how much value it delivers for the effort, and packs them into sprints that respect the team&#x27;s real capacity, so the most important work ships first.</p>
-      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
       <div class="actions">
         <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
         <a class="btn" href="https://github.com/jayd409/agile-sprint-tracker" target="_blank" rel="noopener">View source code ↗</a>
@@ -46,21 +46,45 @@
 
   <section class="question">
     <div class="label">The business question</div>
-    <p>How do we prioritize and plan sprints to maximize delivered value while respecting team velocity and sprint capacity (30 story points)?</p>
+    <p>How should a team order its backlog and fill sprints so the most valuable work ships first, without exceeding sprint capacity?</p>
   </section>
 
   <section class="kpis" aria-label="Headline results">
     <div class="kpi"><div class="kpi-val">59</div><div class="kpi-lbl">Total Stories</div></div><div class="kpi"><div class="kpi-val">6</div><div class="kpi-lbl">Sprints</div></div><div class="kpi"><div class="kpi-val">24</div><div class="kpi-lbl">Must-Haves</div></div><div class="kpi"><div class="kpi-val">300</div><div class="kpi-lbl">Total Points</div></div>
   </section>
 
-  <section class="block">
-    <h2>What I built</h2>
-    <ul class="feats"><li>60 user stories with epics, story points and dependencies</li><li>WSJF scoring: business value, time criticality, risk reduction</li><li>Auto-assigns to sprints by velocity capacity</li><li>SQL: sprint velocity, MoSCoW distribution, top WSJF stories</li><li>KPI dashboard with sprint health metrics</li></ul>
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Scores each user story with WSJF (Weighted Shortest Job First): cost of delay divided by story points.</li><li>Tags stories with MoSCoW priority (Must / Should / Could) and groups them by epic.</li><li>Fills sprints in priority order up to a 30-point capacity; anything that does not fit stays in a future backlog.</li><li>Stores the backlog in SQLite and uses SQL for sprint, MoSCoW and top-WSJF summaries.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>59 user stories planned into 6 sprints; 15 stories (155 points) remain in the future backlog.</li><li>Sprints 1, 2 and 5 are filled to 29 of 30 points; Sprint 1 holds 17 small, high-WSJF stories.</li><li>24 Must-Have stories account for 109 points; Should-Have stories total 127 points.</li><li>Highest WSJF score: US-037 Mobile App Push Notifications (27.0).</li></ul>
+      <p class="data-note"><strong>Data:</strong> Backlog of user stories with business value, time criticality, risk reduction and story points. Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <h2>Under the hood</h2>
+    <p class="hint">SQL query from <code>main.py</code> in the repository.</p>
+    <pre class="code"><code>SELECT sprint,
+       COUNT(*) as stories,
+       SUM(points) as total_points
+FROM sprint_backlog
+GROUP BY sprint
+ORDER BY sprint</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/sprint_plan.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>story_id</th><th>epic</th><th>title</th><th>moscow</th><th>points</th><th>business_value</th><th>time_criticality</th></tr></thead><tbody><tr><td>US-037</td><td>Authentication &amp; Identity</td><td>Mobile App Push Notifications</td><td>Should</td><td>1</td><td>12</td><td>5</td></tr><tr><td>US-038</td><td>Product Catalog</td><td>Multi-language Support</td><td>Must Have</td><td>1</td><td>12</td><td>8</td></tr><tr><td>US-016</td><td>Authentication &amp; Identity</td><td>Implement Two-Factor Authentication</td><td>Could</td><td>1</td><td>12</td><td>2</td></tr><tr><td>US-053</td><td>Shopping Cart &amp; Checkout</td><td>SSL Certificate Management</td><td>Could</td><td>1</td><td>8</td><td>10</td></tr><tr><td>US-007</td><td>Order Management</td><td>A/B Testing Framework</td><td>Must Have</td><td>1</td><td>5</td><td>8</td></tr><tr><td>US-041</td><td>Performance &amp; Infrastructure</td><td>Social Login Integration</td><td>Must Have</td><td>1</td><td>6</td><td>3</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
     <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Points per Sprint" loading="lazy"><figcaption>Points per Sprint</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="MoSCoW Distribution" loading="lazy"><figcaption>MoSCoW Distribution</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Top Stories by WSJF" loading="lazy"><figcaption>Top Stories by WSJF</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Sprint 1 Burndown" loading="lazy"><figcaption>Sprint 1 Burndown</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Stories by Epic" loading="lazy"><figcaption>Stories by Epic</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Points by Moscow" loading="lazy"><figcaption>Points by Moscow</figcaption></figure></div>
     <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
   </section>
@@ -75,7 +99,7 @@ python main.py</code></pre>
   </section>
 
   <nav class="pager">
-    <a href="../supplier-risk-scorecard/"><span>← Previous</span>Supplier Risk Scorecard</a>
+    <a href="../music-streaming-trends-analyzer/"><span>← Previous</span>Music Streaming Trends Analyzer</a>
     <a href="../ai-citation-bias-analyzer/" class="next"><span>Next →</span>AI Citation Bias Analyzer</a>
   </nav>
 </main>

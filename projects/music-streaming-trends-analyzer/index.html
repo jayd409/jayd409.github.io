@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Streaming Trends Analyzer · Jay Desai</title>
+<meta name="description" content="Taste in music changes from country to country and month to month. This project explores which genres dominate which regions, how listening shifts through the year and what makes a track energetic and danceable.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music Streaming Trends Analyzer · Jay Desai">
+<meta property="og:description" content="Taste in music changes from country to country and month to month. This project explores which genres dominate which regions, how listening shifts through the year and what makes a track energetic and danceable.">
+<meta property="og:image" content="https://jayd409.github.io/projects/music-streaming-trends-analyzer/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/music-streaming-trends-analyzer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #1DB954; --accent-dim: #1DB95422; --accent-line: #1DB95455; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Analytics</span><span class="num">Project 24 / 24</span></div>
+      <h1>Music Streaming Trends Analyzer</h1>
+      <p class="lede">Taste in music changes from country to country and month to month. This project explores which genres dominate which regions, how listening shifts through the year and what makes a track energetic and danceable.</p>
+      <div class="stack"><span>Python</span><span>pandas</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/music-streaming-trends-analyzer" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Genre Share by Region" width="1200" height="800">
+      <figcaption>Genre Share by Region</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which genres dominate which countries, and how do artists, playlists and audio features compare?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">10</div><div class="kpi-lbl">Regions</div></div><div class="kpi"><div class="kpi-val">10</div><div class="kpi-lbl">Genres</div></div><div class="kpi"><div class="kpi-val">Bollywood in India (40%)</div><div class="kpi-lbl">Most Dominant Genre</div></div><div class="kpi"><div class="kpi-val">Pop</div><div class="kpi-lbl">Top Genre Globally</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Simulates monthly streams for ten genres in ten countries using region-specific genre weights.</li><li>Uses SQL window functions to find each region&#x27;s top genre and its share of streams.</li><li>Compares artist popularity over the year, playlist reach versus skip rate, and energy versus danceability.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>Most dominant genre-region pair: Bollywood in India (39.8% of streams).</li><li>Latin leads Mexico (32.0%) and Brazil (30.1%); K-Pop leads South Korea (32.0%).</li><li>Pop is the top genre in five of the ten regions.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Fully simulated. Country, genre and artist names are real, but all streams, popularity scores and playlist metrics are generated. Audio features use anonymous sample tracks. Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Under the hood</h2>
+    <p class="hint">SQL query from <code>main.py</code> in the repository.</p>
+    <pre class="code"><code>WITH totals AS (
+    SELECT region, genre, SUM(streams_millions) AS total
+    FROM genre_streams
+    GROUP BY region, genre
+), ranked AS (
+    SELECT region, genre, total,
+           RANK() OVER (PARTITION BY region ORDER BY total DESC) AS rnk,
+           100.0 * total / SUM(total) OVER (PARTITION BY region) AS share
+    FROM totals
+)
+SELECT region, genre AS top_genre, ROUND(total, 0) AS streams_m,
+       ROUND(share, 1) AS share_of_region_pct
+FROM ranked WHERE rnk = 1
+ORDER BY share_of_region_pct DESC</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Genre Share by Region" loading="lazy"><figcaption>Genre Share by Region</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Streams by Genre" loading="lazy"><figcaption>Streams by Genre</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Top Genre per Region" loading="lazy"><figcaption>Top Genre per Region</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Artist Popularity Trend" loading="lazy"><figcaption>Artist Popularity Trend</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Playlist Performance" loading="lazy"><figcaption>Playlist Performance</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Audio Features" loading="lazy"><figcaption>Audio Features</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/music-streaming-trends-analyzer.git
+cd music-streaming-trends-analyzer
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../f1-race-strategy-analyzer/"><span>← Previous</span>Formula 1 Race Strategy Analyzer</a>
+    <a href="../agile-sprint-tracker/" class="next"><span>Next →</span>Agile Sprint Tracker</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

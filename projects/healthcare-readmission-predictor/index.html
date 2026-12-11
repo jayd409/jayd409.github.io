@@ -28,10 +28,10 @@
 <main>
   <section class="hero">
     <div class="hero-text">
-      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 08 / 19</span></div>
+      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 09 / 24</span></div>
       <h1>Healthcare Readmission Predictor</h1>
       <p class="lede">Patients who bounce back to hospital soon after discharge are a cost and a warning sign. This model flags who is most at risk before they leave, so care teams can plan follow-up where it matters most.</p>
-      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
       <div class="actions">
         <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
         <a class="btn" href="https://github.com/jayd409/healthcare-readmission-predictor" target="_blank" rel="noopener">View source code ↗</a>
@@ -39,29 +39,62 @@
       </div>
     </div>
     <figure class="hero-fig" data-zoom="0">
-      <img src="charts/01.png" alt="Disease by Age" width="1200" height="800">
-      <figcaption>Disease by Age</figcaption>
+      <img src="charts/01.png" alt="Readmission by Age" width="1200" height="800">
+      <figcaption>Readmission by Age</figcaption>
     </figure>
   </section>
 
   <section class="question">
     <div class="label">The business question</div>
-    <p>Which patients have highest readmission risk and what discharge settings/conditions drive risk?</p>
+    <p>Which patients are most likely to be readmitted within 30 days of discharge?</p>
   </section>
 
   <section class="kpis" aria-label="Headline results">
     <div class="kpi"><div class="kpi-val">63.0%</div><div class="kpi-lbl">Model Accuracy</div></div><div class="kpi"><div class="kpi-val">0.683</div><div class="kpi-lbl">AUC Score</div></div><div class="kpi"><div class="kpi-val">1,045</div><div class="kpi-lbl">High-Risk Patients</div></div><div class="kpi"><div class="kpi-val">51.3%</div><div class="kpi-lbl">Sensitivity</div></div>
   </section>
 
-  <section class="block">
-    <h2>What I built</h2>
-    <ul class="feats"><li>CMS benchmarks: Heart Failure 24%, COPD 19%, Pneumonia 17%</li><li>Features: age, diagnosis, length of stay, prior admissions</li><li>Discharge disposition (SNF/HHC) as key risk signal</li><li>SQL: readmission rate by age group, risk distribution</li><li>Feature importance for clinical decision support</li></ul>
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Uses age, sex, length of stay, prior admissions, comorbidities, primary diagnosis, discharge disposition and insurance type.</li><li>Trains a logistic regression from scratch on 80% of patients and evaluates on the held-out 20%.</li><li>Stores scored patients in SQLite and summarises readmission and risk by age band and risk tier.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>3,000 patients, of whom 43.9% were readmitted (a deliberately high-risk simulated cohort).</li><li>Test AUC 0.683 with 63.0% accuracy, 51.3% sensitivity and 72.1% specificity.</li><li>Readmission rises with age, from 39.3% for patients under 40 to 50.4% for those 70 and over.</li><li>Patients flagged high-risk are readmitted at 59.3%, versus 35.6% for everyone else.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Simulated. Condition-level readmission rates start from CMS benchmarks and are raised by age, prior admissions and comorbidities, so the overall rate is well above the national average. Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
-    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Disease by Age" loading="lazy"><figcaption>Disease by Age</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Risk Distribution" loading="lazy"><figcaption>Risk Distribution</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Confusion Matrix" loading="lazy"><figcaption>Confusion Matrix</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="ROC Curve" loading="lazy"><figcaption>ROC Curve</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Disease by Gender" loading="lazy"><figcaption>Disease by Gender</figcaption></figure></div>
+    <h2>Under the hood</h2>
+    <p class="hint">SQL query from <code>main.py</code> in the repository.</p>
+    <pre class="code"><code>SELECT
+       CASE
+           WHEN age &lt; 40 THEN &#x27;Under 40&#x27;
+           WHEN age &lt; 50 THEN &#x27;40-49&#x27;
+           WHEN age &lt; 60 THEN &#x27;50-59&#x27;
+           WHEN age &lt; 70 THEN &#x27;60-69&#x27;
+           ELSE &#x27;70+&#x27;
+       END as age_band,
+       COUNT(*) as patient_count,
+       SUM(target) as readmitted_count,
+       ROUND(AVG(target) * 100, 1) as readmission_rate_pct,
+       ROUND(AVG(risk_score) * 100, 1) as avg_risk_score_pct
+FROM patients
+GROUP BY age_band
+ORDER BY age_band</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/patient_predictions.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>age</th><th>sex</th><th>los</th><th>prior_admissions</th><th>comorbidities_count</th><th>target</th><th>primary_diagnosis</th></tr></thead><tbody><tr><td>24</td><td>0</td><td>5</td><td>3</td><td>9</td><td>0</td><td>5</td></tr><tr><td>77</td><td>0</td><td>4</td><td>0</td><td>1</td><td>0</td><td>9</td></tr><tr><td>68</td><td>0</td><td>2</td><td>5</td><td>9</td><td>0</td><td>2</td></tr><tr><td>51</td><td>1</td><td>1</td><td>4</td><td>2</td><td>1</td><td>2</td></tr><tr><td>51</td><td>0</td><td>5</td><td>2</td><td>9</td><td>1</td><td>7</td></tr><tr><td>84</td><td>1</td><td>4</td><td>3</td><td>0</td><td>0</td><td>3</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Readmission by Age" loading="lazy"><figcaption>Readmission by Age</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Risk Distribution" loading="lazy"><figcaption>Risk Distribution</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Confusion Matrix" loading="lazy"><figcaption>Confusion Matrix</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="ROC Curve" loading="lazy"><figcaption>ROC Curve</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Readmission by Sex" loading="lazy"><figcaption>Readmission by Sex</figcaption></figure></div>
     <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
   </section>
 

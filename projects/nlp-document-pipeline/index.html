@@ -28,10 +28,10 @@
 <main>
   <section class="hero">
     <div class="hero-text">
-      <div class="crumbs"><span class="badge">Analytics</span><span class="num">Project 13 / 19</span></div>
+      <div class="crumbs"><span class="badge">Analytics</span><span class="num">Project 15 / 24</span></div>
       <h1>NLP Document Pipeline</h1>
       <p class="lede">Reading a pile of policy documents takes hours. This pipeline summarises each one, pulls out the key terms and answers plain-English questions about the content, all in pure Python.</p>
-      <div class="stack"><span>Python</span></div>
+      <div class="stack"><span>Python</span><span>pandas</span><span>Matplotlib</span></div>
       <div class="actions">
         <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
         <a class="btn" href="https://github.com/jayd409/nlp-document-pipeline" target="_blank" rel="noopener">View source code ↗</a>
@@ -39,29 +39,60 @@
       </div>
     </div>
     <figure class="hero-fig" data-zoom="0">
-      <img src="charts/01.png" alt="Compression Ratios" width="1200" height="800">
-      <figcaption>Compression Ratios</figcaption>
+      <img src="charts/01.png" alt="Summary Length by Document" width="1200" height="800">
+      <figcaption>Summary Length by Document</figcaption>
     </figure>
   </section>
 
   <section class="question">
     <div class="label">The business question</div>
-    <p>Can we automatically summarize and extract insights from policy documents?</p>
+    <p>Can short policy and industry briefs be summarised, tagged and searched automatically without large models?</p>
   </section>
 
   <section class="kpis" aria-label="Headline results">
-    <div class="kpi"><div class="kpi-val">10</div><div class="kpi-lbl">Total Docs</div></div><div class="kpi"><div class="kpi-val">26.5%</div><div class="kpi-lbl">Avg Compression</div></div><div class="kpi"><div class="kpi-val">82%</div><div class="kpi-lbl">Q&amp;A Accuracy</div></div><div class="kpi"><div class="kpi-val">1.7ms</div><div class="kpi-lbl">Avg Response</div></div>
+    <div class="kpi"><div class="kpi-val">10</div><div class="kpi-lbl">Documents</div></div><div class="kpi"><div class="kpi-val">29% of original</div><div class="kpi-lbl">Avg Summary Length</div></div><div class="kpi"><div class="kpi-val">95%</div><div class="kpi-lbl">Right Source Doc (top answer)</div></div><div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Right Source Doc (top 3)</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Extractive summarisation: scores sentences by average TF-IDF weight (IDF from the whole corpus) and keeps the top 30%.</li><li>Key-term extraction: words frequent in a document but rare across the corpus.</li><li>Question answering: retrieves the most similar sentences to a question using TF-IDF vectors and cosine similarity.</li><li>Evaluation: 20 hand-written, paraphrased questions, each labelled with the document that should answer it.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>10 documents summarised to 29% of their original length on average.</li><li>The top answer comes from the correct document for 95% of evaluation questions, and the correct document is in the top 3 answers for 100%.</li><li>This measures retrieval of the right document; it does not judge whether each sentence fully answers the question.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Ten short briefs written for this project (included in src/data.py). Everything is pure Python; no external models.</p>
+    </div>
   </section>
 
   <section class="block">
-    <h2>What I built</h2>
-    <ul class="feats"><li>10 documents on real current topics</li><li>TF-IDF term extraction and document similarity matrix</li><li>pandas metrics: compression ratios, topic distributions, summary statistics</li><li>Pipeline benchmarking across document types</li><li>Topics: Climate, ML in Healthcare, EV Market, Fed Policy</li></ul>
+    <h2>Under the hood</h2>
+    <p class="hint">Python from <code>src/qa_engine.py</code> in the repository.</p>
+    <pre class="code"><code>class SentenceIndex:
+    def __init__(self, docs):
+        self.rows = [(d[&#x27;id&#x27;], d[&#x27;title&#x27;], s) for d in docs for s in split_sentences(d[&#x27;text&#x27;])
+                     if len(s.split()) &gt;= 5]
+        self.idf = idf_weights([r[2] for r in self.rows])
+        self.vecs = [tfidf_vector(r[2], self.idf) for r in self.rows]
+
+    def answer(self, question, k=3):
+        &quot;&quot;&quot;Return the k most similar sentences as (doc_id, title, sentence, score).&quot;&quot;&quot;
+        q = tfidf_vector(question, self.idf)
+        scored = [(cosine(q, v), i) for i, v in enumerate(self.vecs)]
+        scored.sort(reverse=True)
+        return [(*self.rows[i], round(s, 3)) for s, i in scored[:k] if s &gt; 0]</code></pre>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
-    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Compression Ratios" loading="lazy"><figcaption>Compression Ratios</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Top Terms" loading="lazy"><figcaption>Top Terms</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Q&amp;A Results" loading="lazy"><figcaption>Q&amp;A Results</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Text Generation" loading="lazy"><figcaption>Text Generation</figcaption></figure></div>
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/document_summaries.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>title</th><th>words</th><th>summary_words</th><th>kept_pct</th><th>key_terms</th></tr></thead><tbody><tr><td>Climate Change and Global Warming</td><td>181</td><td>58</td><td>32</td><td>rising, temperatures, ecosystems, patterns, already</td></tr><tr><td>Machine Learning in Healthcare</td><td>183</td><td>51</td><td>27.9</td><td>learning, patient, machine, medical, healthcare</td></tr><tr><td>Supply Chain Disruptions 2023</td><td>164</td><td>46</td><td>28</td><td>production, inventory, critical, shortages, components</td></tr><tr><td>Federal Reserve Interest Rate Policy</td><td>193</td><td>61</td><td>31.6</td><td>inflation, federal, rate, rates, reserve</td></tr><tr><td>Electric Vehicle Market Growth</td><td>182</td><td>55</td><td>30.2</td><td>electric, vehicle, battery, vehicles, electrification</td></tr><tr><td>Remote Work Productivity</td><td>187</td><td>58</td><td>31</td><td>remote, work, workers, office, flexibility</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Summary Length by Document" loading="lazy"><figcaption>Summary Length by Document</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Key Terms" loading="lazy"><figcaption>Key Terms</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Q&amp;A Accuracy" loading="lazy"><figcaption>Q&amp;A Accuracy</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Sample Answers" loading="lazy"><figcaption>Sample Answers</figcaption></figure></div>
     <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
   </section>
 

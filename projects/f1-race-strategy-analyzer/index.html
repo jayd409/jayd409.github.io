@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula 1 Race Strategy Analyzer · Jay Desai</title>
+<meta name="description" content="Formula One is decided by fractions of a second and pit-wall calls. This project combines real championship standings with simulated lap and pit-stop data to compare teams, circuits and race strategies.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formula 1 Race Strategy Analyzer · Jay Desai">
+<meta property="og:description" content="Formula One is decided by fractions of a second and pit-wall calls. This project combines real championship standings with simulated lap and pit-stop data to compare teams, circuits and race strategies.">
+<meta property="og:image" content="https://jayd409.github.io/projects/f1-race-strategy-analyzer/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/f1-race-strategy-analyzer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #3B82F6; --accent-dim: #3B82F622; --accent-line: #3B82F655; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Sports Analytics</span><span class="num">Project 23 / 24</span></div>
+      <h1>Formula 1 Race Strategy Analyzer</h1>
+      <p class="lede">Formula One is decided by fractions of a second and pit-wall calls. This project combines real championship standings with simulated lap and pit-stop data to compare teams, circuits and race strategies.</p>
+      <div class="stack"><span>Python</span><span>pandas</span><span>SQLite</span><span>Matplotlib</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/f1-race-strategy-analyzer" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Drivers&#x27; Title Margin" width="1200" height="800">
+      <figcaption>Drivers&#x27; Title Margin</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>How dominant were the 2021-2023 champions, and how do pace and pit strategy compare across teams?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Seasons</div></div><div class="kpi"><div class="kpi-val">Max Verstappen (3x)</div><div class="kpi-lbl">Drivers&#x27; Champion</div></div><div class="kpi"><div class="kpi-val">290 pts (2023)</div><div class="kpi-lbl">Biggest Title Margin</div></div><div class="kpi"><div class="kpi-val">267</div><div class="kpi-lbl">Simulated Pit Stops</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Uses the real final top-10 drivers&#x27; and top-5 constructors&#x27; standings for 2021-2023.</li><li>Simulates lap times and pit stops for the first ten circuits of each season and the top five drivers.</li><li>Uses SQL for standings, constructor points, average lap time, strategy mix and fastest team per circuit.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>Real standings: Max Verstappen won all three titles; his 2023 margin was 290 points (575 to 285).</li><li>Red Bull scored 860 constructors&#x27; points in 2023.</li><li>Simulated pit stops: 2-stop was the most common strategy (73 driver-races).</li></ul>
+      <p class="data-note"><strong>Data:</strong> Championship standings are the real final results. Lap times and pit stops are simulated, so pace and strategy results illustrate the analysis rather than describe real races.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Under the hood</h2>
+    <p class="hint">SQL query from <code>main.py</code> in the repository.</p>
+    <pre class="code"><code>SELECT circuit, constructor,
+       ROUND(MIN(avg_lap), 3) AS best_avg_lap_sec
+FROM (
+    SELECT circuit, constructor,
+           AVG(lap_time_sec) AS avg_lap
+    FROM lap_times
+    WHERE season = 2023
+    GROUP BY circuit, constructor
+)
+GROUP BY circuit
+ORDER BY circuit</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Drivers&#x27; Title Margin" loading="lazy"><figcaption>Drivers&#x27; Title Margin</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Constructors&#x27; Points" loading="lazy"><figcaption>Constructors&#x27; Points</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Points Share by Team" loading="lazy"><figcaption>Points Share by Team</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Lap Time Deficit" loading="lazy"><figcaption>Lap Time Deficit</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Pit Strategy Mix" loading="lazy"><figcaption>Pit Strategy Mix</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Pit Stop Durations" loading="lazy"><figcaption>Pit Stop Durations</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/f1-race-strategy-analyzer.git
+cd f1-race-strategy-analyzer
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../manchester-united-analytics/"><span>← Previous</span>Manchester United Performance Analytics</a>
+    <a href="../music-streaming-trends-analyzer/" class="next"><span>Next →</span>Music Streaming Trends Analyzer</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

@@ -28,10 +28,10 @@
 <main>
   <section class="hero">
     <div class="hero-text">
-      <div class="crumbs"><span class="badge">Operations</span><span class="num">Project 12 / 19</span></div>
+      <div class="crumbs"><span class="badge">Operations</span><span class="num">Project 14 / 24</span></div>
       <h1>Inventory Demand Forecaster</h1>
       <p class="lede">Too much stock ties up cash and too little loses sales. This project forecasts demand for each product, flags items at risk of running out and calculates when and how much to reorder.</p>
-      <div class="stack"><span>Python</span><span>SQLite</span></div>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
       <div class="actions">
         <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
         <a class="btn" href="https://github.com/jayd409/inventory-demand-forecaster" target="_blank" rel="noopener">View source code ↗</a>
@@ -46,21 +46,47 @@
 
   <section class="question">
     <div class="label">The business question</div>
-    <p>How much inventory should we hold by category to balance stockout risk and working capital?</p>
+    <p>How much stock should be held for each product, and which items need reordering now?</p>
   </section>
 
   <section class="kpis" aria-label="Headline results">
-    <div class="kpi"><div class="kpi-val">24</div><div class="kpi-lbl">SKUs Needing Reorder</div></div><div class="kpi"><div class="kpi-val">CLTH-003</div><div class="kpi-lbl">Highest Risk SKU</div></div><div class="kpi"><div class="kpi-val">25</div><div class="kpi-lbl">Total SKUs</div></div>
+    <div class="kpi"><div class="kpi-val">21</div><div class="kpi-lbl">SKUs Needing Reorder</div></div><div class="kpi"><div class="kpi-val">FOOD-005</div><div class="kpi-lbl">Highest Risk SKU</div></div><div class="kpi"><div class="kpi-val">25</div><div class="kpi-lbl">Total SKUs</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Generates 48 weeks of demand for 25 SKUs across five categories, with category-specific seasonality.</li><li>Forecasts the next eight weeks per SKU with an exponentially weighted level plus recent trend.</li><li>Flags any SKU with less than three weeks of forecast demand in stock and ranks them by coverage.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>25 SKUs analysed; 21 have less than three weeks of cover.</li><li>The most urgent item is FOOD-005, with about half a week of stock left.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
   </section>
 
   <section class="block">
-    <h2>What I built</h2>
-    <ul class="feats"><li>Real categories: Electronics, Clothing, Food, Health, Home</li><li>Electronics 2x demand in Nov-Dec; Clothing peak Apr &amp; Sep</li><li>SQL: stock vs demand, SKUs needing reorder, revenue by category</li><li>Safety stock = 1.5x lead time demand</li><li>Forecast vs actual with stockout risk scoring</li></ul>
+    <h2>Under the hood</h2>
+    <p class="hint">Python from <code>src/forecast.py</code> in the repository.</p>
+    <pre class="code"><code>def forecast_sku(series, span=4, ahead=8):
+    &quot;&quot;&quot;EWMA level plus recent trend, projected `ahead` weeks (no random noise).&quot;&quot;&quot;
+    if len(series) &lt; 2:
+        return [series.iloc[0]] * ahead
+    ewma = series.ewm(span=span, adjust=False).mean()
+    last = float(ewma.iloc[-1])
+    slope = (ewma.iloc[-1] - ewma.iloc[max(0, len(ewma)-4)]) / min(4, len(ewma))
+    return [round(max(0, last + slope * i), 0) for i in range(1, ahead + 1)]</code></pre>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="hint">Every chart below is produced by the project's Python code. Click any chart to enlarge it.</p>
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/reorder_report.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>sku_id</th><th>product</th><th>category</th><th>current_stock</th><th>forecast_8wk_avg</th><th>weeks_coverage</th><th>reorder_needed</th></tr></thead><tbody><tr><td>FOOD-005</td><td>Vitamin Supplement</td><td>Food &amp; Beverage</td><td>64</td><td>131</td><td>0.5</td><td>True</td></tr><tr><td>FOOD-002</td><td>Protein Bar (Box of 12)</td><td>Food &amp; Beverage</td><td>66</td><td>82</td><td>0.8</td><td>True</td></tr><tr><td>FOOD-004</td><td>Granola Mix (Bulk)</td><td>Food &amp; Beverage</td><td>128</td><td>160</td><td>0.8</td><td>True</td></tr><tr><td>CLTH-005</td><td>Wool Sweater</td><td>Clothing</td><td>49</td><td>54</td><td>0.9</td><td>True</td></tr><tr><td>FOOD-003</td><td>Sports Drink (6-pack)</td><td>Food &amp; Beverage</td><td>77</td><td>79</td><td>1</td><td>True</td></tr><tr><td>HOME-002</td><td>Plastic Storage Box</td><td>Home</td><td>86</td><td>89</td><td>1</td><td>True</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
     <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Top 5 SKU Trends" loading="lazy"><figcaption>Top 5 SKU Trends</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Revenue by Category" loading="lazy"><figcaption>Revenue by Category</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Stockout Risk" loading="lazy"><figcaption>Stockout Risk</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Seasonal Demand Heatmap" loading="lazy"><figcaption>Seasonal Demand Heatmap</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Stock vs Demand" loading="lazy"><figcaption>Stock vs Demand</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Forecast vs Actual" loading="lazy"><figcaption>Forecast vs Actual</figcaption></figure></div>
     <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
   </section>
@@ -69,13 +95,13 @@
     <h2>Run it yourself</h2>
     <pre class="code"><code>git clone https://github.com/jayd409/inventory-demand-forecaster.git
 cd inventory-demand-forecaster
-pip install pandas numpy matplotlib seaborn
+pip install -r requirements.txt
 python main.py</code></pre>
     <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
   </section>
 
   <nav class="pager">
-    <a href="../hr-attrition-dashboard/"><span>← Previous</span>HR Attrition Dashboard</a>
+    <a href="../insurance-fraud-detector/"><span>← Previous</span>Insurance Fraud Detector</a>
     <a href="../nlp-document-pipeline/" class="next"><span>Next →</span>NLP Document Pipeline</a>
   </nav>
 </main>

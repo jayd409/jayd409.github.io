@@ -506,7 +506,7 @@
 <section class="section" id="projects">
   <div class="eyebrow fade">Work</div>
   <h2 class="sec-title fade">Projects.</h2>
-  <p class="sec-sub fade">Here are some of my projects across analytics, operations and machine learning, built in Python and SQL. Open any project marked <strong style="color:var(--text)">Live demo</strong> to explore its case study, results and code.</p>
+  <p class="sec-sub fade">Here are some of my projects across analytics, operations and machine learning, built in Python and SQL. Open any project to explore its case study, results and code.</p>
   <div class="proj-filter fade">
     <button class="fp on" onclick="filterP('all',this)">All Projects</button>
     <button class="fp" onclick="filterP('analytics',this)">Analytics</button>
@@ -622,7 +622,7 @@
 const GH = 'https://github.com/jayd409';
 const BC = { analytics:'pb-an', ml:'pb-ml', ops:'pb-op', finance:'pb-fi', sports:'pb-sp' };
 // Projects with a live case-study page under /projects/<slug>/
-const LIVE = new Set(["agile-sprint-tracker", "ai-citation-bias-analyzer", "bank-process-automation-dashboard", "email-campaign-analytics", "energy-usage-forecaster", "flight-price-analyzer", "fundraising-analytics", "healthcare-readmission-predictor", "healthcare-triage-prediction", "housing-price-estimator", "hr-attrition-dashboard", "inventory-demand-forecaster", "nlp-document-pipeline", "operations-analytics-dashboard", "personal-budget-tracker", "restaurant-profitability-analyzer", "social-sentiment-analyzer", "student-performance-predictor", "supplier-risk-scorecard"]);
+const LIVE = new Set(["agile-sprint-tracker", "ai-citation-bias-analyzer", "bank-process-automation-dashboard", "customer-churn-prediction", "email-campaign-analytics", "energy-usage-forecaster", "flight-price-analyzer", "fundraising-analytics", "healthcare-readmission-predictor", "healthcare-triage-prediction", "housing-price-estimator", "hr-attrition-dashboard", "insurance-fraud-detector", "inventory-demand-forecaster", "nlp-document-pipeline", "operations-analytics-dashboard", "personal-budget-tracker", "restaurant-profitability-analyzer", "social-sentiment-analyzer", "student-performance-predictor", "supplier-risk-scorecard", "manchester-united-analytics", "f1-race-strategy-analyzer", "music-streaming-trends-analyzer"]);
 const liveUrl = p => `projects/${p.slug}/`;
 
 const projects = [
@@ -630,169 +630,169 @@ const projects = [
     id:1, title:'Agile Sprint Tracker', slug:'agile-sprint-tracker',
     badge:'ops', bl:'Operations', cat:'ops',
     desc:'Every product team has more ideas than time. This tool takes a messy backlog of user stories, scores each one by how much value it delivers for the effort, and packs them into sprints that respect the team\'s real capacity, so the most important work ships first.',
-    stack:['Python','SQLite'],
-    feat:['60 user stories with epics, story points and dependencies','WSJF scoring: business value, time criticality, risk reduction','Auto-assigns to sprints by velocity capacity','SQL: sprint velocity, MoSCoW distribution, top WSJF stories','KPI dashboard with sprint health metrics']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Scores each user story with WSJF (Weighted Shortest Job First): cost of delay divided by story points.','Tags stories with MoSCoW priority (Must / Should / Could) and groups them by epic.','Fills sprints in priority order up to a 30-point capacity; anything that does not fit stays in a future backlog.','Stores the backlog in SQLite and uses SQL for sprint, MoSCoW and top-WSJF summaries.']
   },
   {
     id:2, title:'AI Citation Bias Analyzer', slug:'ai-citation-bias-analyzer',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:"Analyzes 5,000 AI-generated citations to detect political lean and bias patterns — tied to Jay's live research analyzing 24k+ real AI conversations.",
-    stack:['Python'],
-    feat:['5,000 citations from real news source names (BBC, CNN, Fox, Reuters)','Political lean scoring per citation and platform','pandas analysis: avg bias by platform, top topics, citation trends','Mirrors live research at Binghamton University','Platform comparison with bias distribution analysis']
+    stack:['Python','pandas','NumPy'],
+    feat:['Assigns each news outlet a political-lean score (-1 left to +1 right) and a credibility tier.','Simulates citations from three AI platforms across seven news topics.','Compares average lean, credibility mix and source concentration (HHI) by platform and topic.']
   },
   {
     id:3, title:'Bank Process Automation Dashboard', slug:'bank-process-automation-dashboard',
     badge:'finance', bl:'Finance', cat:'finance',
     desc:'A look inside a bank\'s service queue. The project tracks which departments and ticket types keep missing their service targets and where escalations pile up, which points straight at the processes worth automating first.',
-    stack:['Python','SQLite'],
-    feat:['8,000 tickets across Loans, Fraud, Onboarding, and Payments departments','Overall SLA compliance ~78%; Priority 1 tickets miss SLA 3x more often than Priority 3','Escalation hotspots in Fraud and Onboarding for high-complexity issues','Avg resolution time 6.4 hrs; reducing escalations lifts SLA by ~12%','SQL: SLA rate by category, escalations by priority, avg resolution by department']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Generates a year of banking operations tickets (KYC updates, AML alerts, disputes, wire issues and more).','Measures SLA compliance, resolution time and escalations by category, priority and department.','Stores tickets in SQLite and answers each question with a SQL query.']
   },
   {
     id:4, title:'Customer Churn Prediction', slug:'customer-churn-prediction',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'Losing a customer costs far more than keeping one. This model ranks every customer by how likely they are to leave, explains what drives that risk, and gives the retention team a prioritised list to call first.',
-    stack:['Python','SQLite'],
-    feat:['4,000 customers with real telecom churn benchmarks (~20%)','Month-to-Month contracts: 35% churn vs 2-Year: 3% — 11x higher risk','Model achieves 82% accuracy; top 500 high-risk customers capture 65% of future churn','SQL: churn rate by plan, churned vs retained, tenure bands','Personalized retention recommendations by risk tier']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Engineers features from plan, tenure, contract value, usage, support tickets, NPS and payment delays.','Trains a logistic regression from scratch (NumPy gradient descent) on 80% of customers and evaluates on the held-out 20%.','Ranks every customer by churn probability and assigns risk tiers by rank (top 10% High, next 20% Medium).','Uses SQL to profile churn by plan, tenure band and churned-vs-retained behaviour.']
   },
   {
     id:5, title:'Email Campaign Analytics', slug:'email-campaign-analytics',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'Which emails actually get opened, clicked and turned into revenue? This project compares campaign types and subject-line styles to show what holds people\'s attention and what quietly gets ignored.',
-    stack:['Python','SQLite'],
-    feat:['Real Mailchimp 2023 benchmark rates per campaign type','NLP-based subject line keyword analysis','SQL: open/click rates by type, top revenue campaigns','Revenue attribution and campaign ROI','Performance benchmarks by campaign type']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Generates 500 campaigns across seven types using published industry benchmark rates as the means.','Scores subject lines for "power words" and an effectiveness score.','Uses SQL to compare send-weighted open rate, click rate and revenue per email by campaign type.']
   },
   {
     id:6, title:'Energy Usage Forecaster', slug:'energy-usage-forecaster',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'Power demand rises and falls with the time of day, the day of the week and the season. This project maps those patterns and builds a simple forecast that helps a utility plan for peak load.',
-    stack:['Python'],
-    feat:['EIA benchmark: US avg ~877 kWh/month household','Summer peaks at 1,100 kWh (25% above baseline); winter baseline ~900 kWh','pandas analysis: consumption by hour, by month, peak vs off-peak','Weekend usage 8% lower than weekdays','EWMA 168-hour rolling forecast achieves 94% accuracy']
+    stack:['Python','pandas','NumPy'],
+    feat:['Profiles two years of hourly consumption by hour of day, day of week and month.','Forecasts the next week with a level-adjusted seasonal profile (average of the last four weekly profiles, shifted to the latest week\'s level).','Back-tests the forecast over the last eight weeks with a rolling origin and compares it with a "repeat last week" baseline.','Flags anomalous high-consumption days.']
   },
   {
     id:7, title:'Flight Price Analyzer', slug:'flight-price-analyzer',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'Is it really cheaper to book early? This project digs into fares across routes, airlines, cabins and booking windows to find when travellers get the best value and when they overpay.',
-    stack:['Python','SQLite'],
-    feat:['Real US domestic routes: JFK-LAX, ORD-MIA, SFO-SEA, DFW-DEN','Real airlines: Delta, United, American, Southwest, JetBlue','Cheapest booking window: 21-45 days before departure','Summer prices ~20% higher; last-minute (1-3 days) costs 35% more','SQL: avg price by route, airline, booking window']
+    stack:['Python','pandas','NumPy'],
+    feat:['Generates fares for seven US domestic routes, six airlines and two cabins across a year.','Builds a price index (100 = typical fare for that route and cabin) so booking windows can be compared fairly across cheap and expensive routes.','Finds the cheapest booking window overall and per route.','Flags "buy" signals: fares at least 15% below the trailing 30-day median for the same route and cabin.']
   },
   {
     id:8, title:'Fundraising Analytics', slug:'fundraising-analytics',
     badge:'finance', bl:'Finance', cat:'finance',
     desc:'Not every donor is the same. This project segments supporters by how recently, how often and how much they give, so a nonprofit knows who to thank, who to re-engage and when to ask again.',
-    stack:['Python','SQLite'],
-    feat:['AFP benchmark: $137 avg individual donation','Donor retention ~45.5% year-over-year (AFP 2023)','December gives ~30% of annual donations','RFM segmentation: Champions, Loyal, At-Risk, Lapsed','SQL: donations by year, top donors, cohort retention']
+    stack:['Python','pandas','NumPy'],
+    feat:['Builds recency, frequency and monetary (RFM) features for every donor, measured from the last date in the data.','Segments donors with K-means (implemented in NumPy) and names each segment from its profile.','Calculates year-over-year donor retention and campaign, channel and donor-type performance.']
   },
   {
     id:9, title:'Healthcare Readmission Predictor', slug:'healthcare-readmission-predictor',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'Patients who bounce back to hospital soon after discharge are a cost and a warning sign. This model flags who is most at risk before they leave, so care teams can plan follow-up where it matters most.',
-    stack:['Python','SQLite'],
-    feat:['CMS benchmarks: Heart Failure 24%, COPD 19%, Pneumonia 17%','Features: age, diagnosis, length of stay, prior admissions','Discharge disposition (SNF/HHC) as key risk signal','SQL: readmission rate by age group, risk distribution','Feature importance for clinical decision support']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Uses age, sex, length of stay, prior admissions, comorbidities, primary diagnosis, discharge disposition and insurance type.','Trains a logistic regression from scratch on 80% of patients and evaluates on the held-out 20%.','Stores scored patients in SQLite and summarises readmission and risk by age band and risk tier.']
   },
   {
     id:10, title:'Healthcare Triage Prediction', slug:'healthcare-triage-prediction',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'Emergency departments have to decide quickly who needs care first. This classifier predicts a patient\'s triage level from their vital signs and symptoms and shows how that could shape staffing during busy hours.',
-    stack:['Python'],
-    feat:['ESI Level distributions: L1 2%, L2 15%, L3 42%, L4 30%, L5 11%','Custom Decision Tree built from scratch — 87% accuracy, beats logistic regression baseline (78%)','L1/L2 high-acuity patients: 17% of volume but 55% of resource costs','Real chief complaints: Chest Pain, SOB, Fracture, Fever','Per-class F1 score, confusion matrix, and resource utilization summary']
+    stack:['Python','pandas','NumPy'],
+    feat:['Generates patients using published Emergency Severity Index level proportions.','Engineers features such as shock index and pulse pressure from vital signs.','Trains a decision tree and a one-vs-rest logistic regression (both from scratch) on 80% of patients and evaluates on the held-out 20%.']
   },
   {
     id:11, title:'Housing Price Estimator', slug:'housing-price-estimator',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'What makes one house worth more than another? This project builds regression models that estimate home prices from location, size and income, and shows which factors carry the most weight.',
-    stack:['Python'],
-    feat:['2,000 US listings across real neighborhood names','Price ranges: Luxury $800K-$2M, Mid-Range $300K-$600K, Economy $80K-$200K','OLS and Ridge regression with cross-validation','pandas analysis: avg price by neighborhood, bedroom count, price segments','Feature importance: SqFt, neighborhood, age, garage']
+    stack:['Python','pandas','NumPy'],
+    feat:['Simulates home sales in 15 US neighbourhoods grouped into four market tiers. Household income is generated independently, and price is built from location, income, size, age and amenities plus noise.','Fits ordinary least squares and ridge regression (closed form, NumPy) with one-hot market-tier features.','Evaluates on a held-out 20% and with cross-validation.']
   },
   {
     id:12, title:'HR Attrition Dashboard', slug:'hr-attrition-dashboard',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'People rarely quit without warning signs. This project looks at which teams lose the most staff, what separates those who leave from those who stay, and which drivers HR can actually influence.',
-    stack:['Python','SQLite'],
-    feat:['IBM HR Analytics benchmarks: 22% overall attrition','Sales 26% attrition, R&D 17%, HR 19%','Overtime workers: 53% attrition vs 10% without — 5.3x risk multiplier','Job satisfaction <3/5 correlates with 4.2x attrition risk','SQL: attrition rate by dept, level, salary vs attrition']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Analyses attrition by department, job level and salary with SQL.','Engineers features (any overtime, first-year employee, department and level flags) and trains a class-balanced logistic regression on 80% of employees.','Evaluates on the held-out 20% with AUC, precision and recall.']
   },
   {
     id:13, title:'Insurance Fraud Detector', slug:'insurance-fraud-detector',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'Most insurance claims are honest, which makes the few fraudulent ones hard to spot. This model scores every claim for fraud risk so investigators can focus their time on the claims most worth a second look.',
-    stack:['Python','SQLite'],
-    feat:['Industry-benchmark 12% fraud rate across 8,000 claims','Attorney involvement: 65% fraudulent vs 5% for non-attorney claims (13x indicator)','Days to report: fraudulent avg 8.7 days vs legitimate 1.2 days','Model accuracy 91%; top 5% high-risk claims capture 80% of fraud volume','SQL: fraud rate by policy, avg claim by status, risk tiers']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Uses claim amount, reporting delay, prior claims, policy tenure, witnesses, repair-estimate ratio, attorney involvement and police report.','Trains a class-balanced logistic regression (fraud is rare) on 80% of claims and evaluates on the held-out 20%.','Groups claims into risk bands and checks the actual fraud rate in each band.']
   },
   {
     id:14, title:'Inventory Demand Forecaster', slug:'inventory-demand-forecaster',
     badge:'ops', bl:'Operations', cat:'ops',
     desc:'Too much stock ties up cash and too little loses sales. This project forecasts demand for each product, flags items at risk of running out and calculates when and how much to reorder.',
-    stack:['Python','SQLite'],
-    feat:['Real categories: Electronics, Clothing, Food, Health, Home','Electronics 2x demand in Nov-Dec; Clothing peak Apr & Sep','SQL: stock vs demand, SKUs needing reorder, revenue by category','Safety stock = 1.5x lead time demand','Forecast vs actual with stockout risk scoring']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Generates 48 weeks of demand for 25 SKUs across five categories, with category-specific seasonality.','Forecasts the next eight weeks per SKU with an exponentially weighted level plus recent trend.','Flags any SKU with less than three weeks of forecast demand in stock and ranks them by coverage.']
   },
   {
     id:15, title:'NLP Document Pipeline', slug:'nlp-document-pipeline',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'Reading a pile of policy documents takes hours. This pipeline summarises each one, pulls out the key terms and answers plain-English questions about the content, all in pure Python.',
-    stack:['Python'],
-    feat:['10 documents on real current topics','TF-IDF term extraction and document similarity matrix','pandas metrics: compression ratios, topic distributions, summary statistics','Pipeline benchmarking across document types','Topics: Climate, ML in Healthcare, EV Market, Fed Policy']
+    stack:['Python','pandas'],
+    feat:['Extractive summarisation: scores sentences by average TF-IDF weight (IDF from the whole corpus) and keeps the top 30%.','Key-term extraction: words frequent in a document but rare across the corpus.','Question answering: retrieves the most similar sentences to a question using TF-IDF vectors and cosine similarity.','Evaluation: 20 hand-written, paraphrased questions, each labelled with the document that should answer it.']
   },
   {
     id:16, title:'Operations Analytics Dashboard', slug:'operations-analytics-dashboard',
     badge:'ops', bl:'Operations', cat:'ops',
     desc:'A university service desk handles everything from IT problems to facilities requests. This dashboard shows where tickets come from, which teams meet their service targets and when staffing gets stretched.',
-    stack:['Python','SQLite'],
-    feat:['7,000 tickets: IT (35%), Facilities (25%), HR (20%), Finance (15%)','Issue types: VPN Issues, HVAC, Password Reset, Payroll Inquiries','SLA targets: Critical 4h, High 8h, Medium 24h, Low 72h','~75.6% SLA compliance; satisfaction mean 3.84/5','SQL: SLA rate by dept, avg wait by category, satisfaction trend']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Generates service tickets across IT, Facilities, HR, Finance and Library.','Uses SQL to measure SLA compliance by department and wait time by ticket category.','Maps ticket volume by hour and weekday to show staffing pressure.']
   },
   {
     id:17, title:'Personal Budget Tracker', slug:'personal-budget-tracker',
     badge:'finance', bl:'Finance', cat:'finance',
     desc:'Where does the money actually go each month? This tracker breaks spending down by category, follows the savings rate over time and flags transactions that look out of the ordinary.',
-    stack:['Python','SQLite'],
-    feat:['BLS survey data: Housing $1,885/mo, Food $779/mo, Transport $914/mo','Income: $6,000-$7,500/mo (Binghamton NY adjusted)','EWMA-based 3-month budget forecast','Seasonal patterns: winter heating, December holiday spending spike','SQL: monthly income vs expenses, savings rate, category drill-down']
+    stack:['Python','pandas','NumPy'],
+    feat:['Generates 18 months of income and spending using national household spending averages as a guide.','Summarises monthly income, expenses, savings rate and spending by category.','Forecasts the next three months per category with an exponentially weighted trend.','Flags transactions more than 2.2 standard deviations above their category average.']
   },
   {
     id:18, title:'Restaurant Profitability Analyzer', slug:'restaurant-profitability-analyzer',
     badge:'finance', bl:'Finance', cat:'finance',
     desc:'A busy restaurant isn\'t always a profitable one. This project looks at which menu items earn their place, how margins compare across the menu and which days bring in the most revenue.',
-    stack:['Python','SQLite'],
-    feat:['28 real menu items: burgers $13-19, steaks $35-46, pasta $15-22','Industry food cost margins: steak 35-40%, pasta 22-28%','Fri-Sat covers 40% higher than weekdays (industry norm)','SQL: revenue by day, top 10 items, margin by category','4-week demand forecast for top items']
+    stack:['Python','pandas','NumPy'],
+    feat:['Generates two years of daily sales for a casual-dining menu with item-level food costs and prices.','Calculates revenue, profit and margin after food cost by item, category and day of week.','Forecasts the next four weeks of demand for the top items.']
   },
   {
     id:19, title:'Social Sentiment Analyzer', slug:'social-sentiment-analyzer',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'How do people feel about the topics everyone is posting about? This project scores the sentiment of social posts and compares platforms and topics to show where conversations run positive or negative.',
-    stack:['Python'],
-    feat:['Real topics: AI Technology, EVs, Remote Work, Stock Market, NBA','Platform distribution: Twitter 40%, LinkedIn 25%, Instagram 20%, Reddit 15%','pandas analysis: sentiment by platform, engagement by sentiment, trending topics','Sentiment: 42% positive, 38% neutral, 20% negative','LinkedIn most positive (54%), Twitter most polarized — highest variance across topics']
+    stack:['Python','pandas','NumPy'],
+    feat:['Generates posts for nine topics on four platforms from templates.','Scores sentiment with a word lexicon that handles negation ("not good" counts as negative).','Compares sentiment mix and engagement by platform, topic and month.']
   },
   {
     id:20, title:'Student Performance Predictor', slug:'student-performance-predictor',
     badge:'ml', bl:'ML / Prediction', cat:'ml',
     desc:'Struggling students usually show signs well before final exams. This project predicts final grades and pass or fail outcomes from study habits, attendance and earlier results, so help can arrive earlier.',
-    stack:['Python'],
-    feat:['UCI Student Performance Dataset structure','15+ hours study + 90% attendance → GPA 3.5-4.0 correlation','<5 hours study + <60% attendance → GPA 1.5-2.2','pandas cohort analysis: pass rate by study hours, grade by attendance band','Early warning system for at-risk students']
+    stack:['Python','pandas','NumPy'],
+    feat:['Uses columns modelled on the UCI Student Performance dataset (study time, failures, absences, support, first- and second-period grades).','Linear regression predicts the final grade (0-20); logistic regression predicts pass or fail (pass is 10 or more).','An early-warning model repeats the pass/fail prediction without any period grades, using only start-of-year information.','All models are trained on 80% of students and evaluated on the held-out 20%.']
   },
   {
     id:21, title:'Supplier Risk Scorecard', slug:'supplier-risk-scorecard',
     badge:'ops', bl:'Operations', cat:'ops',
     desc:'A supply chain is only as strong as its weakest supplier. This scorecard rates every supplier on delivery, quality and cost risk, so a procurement team knows where to diversify and who to watch.',
-    stack:['Python','SQLite'],
-    feat:['150 suppliers across 12 real countries','Japan/Germany 95% on-time; India/Vietnam 80-85% on-time','Electronics in Taiwan/China; Textiles in Vietnam; Automotive in Germany','SQL: risk tier distribution, spend by category, top 10 riskiest','Country risk heatmap and delivery vs defect scatter']
+    stack:['Python','pandas','NumPy','SQLite'],
+    feat:['Scores each supplier on delivery, quality, financial health, concentration, lead time and incidents.','Combines them into a weighted 0-100 risk score and Low / Medium / High tiers.','Uses SQL to summarise risk and spend by tier, category and country.']
   },
   {
     id:22, title:'Manchester United Performance Analytics', slug:'manchester-united-analytics',
     badge:'sports', bl:'Sports Analytics', cat:'analytics',
     desc:'Four seasons of real Manchester United Premier League results, broken down by season, venue, opponent and half-time position, to see what separated the good years from the frustrating ones.',
-    stack:['Python','SQLite'],
-    feat:['152 matches across 4 Premier League seasons (2020-21 to 2023-24)','Win/draw/loss rates and points totals by season','Goals scored vs conceded with season-by-season goal difference','Home vs away performance — win rate, avg goals, points split','Top scorers: aggregated goals, assists, and appearances per season','SQL: opponent win rate, seasonal trends, venue performance splits']
+    stack:['Python','pandas','SQLite'],
+    feat:['Extracts all 152 Manchester United league matches from openfootball\'s public-domain results (scripts/build_dataset.py).','Loads them into SQLite and analyses season records, home vs away form, half-time position and opponents with SQL.','Plots a rolling ten-match points-per-game form line across all four seasons.']
   },
   {
     id:23, title:'Formula 1 Race Strategy Analyzer', slug:'f1-race-strategy-analyzer',
     badge:'sports', bl:'Sports Analytics', cat:'analytics',
     desc:'Formula One is decided by fractions of a second and pit-wall calls. This project combines real championship standings with simulated lap and pit-stop data to compare teams, circuits and race strategies.',
-    stack:['Python','SQLite'],
-    feat:['~5,000 lap time records across 10 circuits per season','Pit stop strategy distribution: 1-Stop, 2-Stop, Undercut, Overcut','Driver championship standings — top 5 per season (2021-2023)','Constructor points progression across three seasons','Average lap time by constructor and circuit','SQL: fastest constructor per circuit, strategy efficiency analysis']
+    stack:['Python','pandas','SQLite'],
+    feat:['Uses the real final top-10 drivers\' and top-5 constructors\' standings for 2021-2023.','Simulates lap times and pit stops for the first ten circuits of each season and the top five drivers.','Uses SQL for standings, constructor points, average lap time, strategy mix and fastest team per circuit.']
   },
   {
     id:24, title:'Music Streaming Trends Analyzer', slug:'music-streaming-trends-analyzer',
     badge:'analytics', bl:'Analytics', cat:'analytics',
     desc:'Taste in music changes from country to country and month to month. This project explores which genres dominate which regions, how listening shifts through the year and what makes a track energetic and danceable.',
-    stack:['Python','SQLite'],
-    feat:['1,200 genre-region-month stream records (10 genres × 10 regions × 12 months)','Dominant genre per region: Latin leads Brazil/Mexico, K-Pop leads South Korea','Top artist popularity scores with monthly stream estimates','Curated vs mood playlist performance — followers, skip rate, daily streams','Audio feature analysis: high-energy + high-danceability track filtering','SQL: genre totals, regional breakdowns, artist trends, playlist comparisons']
+    stack:['Python','pandas','SQLite'],
+    feat:['Simulates monthly streams for ten genres in ten countries using region-specific genre weights.','Uses SQL window functions to find each region\'s top genre and its share of streams.','Compares artist popularity over the year, playlist reach versus skip rate, and energy versus danceability.']
   }
 ];
 
@@ -850,8 +850,6 @@ function openM(id) {
     <div style="display:flex;flex-wrap:wrap;gap:5px">${p.stack.map(s=>`<span class="sk-pill">${s}</span>`).join('')}</div>
     <div class="modal-section-label">Key Features</div>
     <ul class="modal-list">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
-    <div class="modal-section-label">Database</div>
-    <div class="modal-db-note"><p>Data is stored in a <strong>SQLite database</strong> (<code>outputs/data.db</code>) and queried with SQL as the primary analytics engine — demonstrating real Python + SQL workflows on realistic datasets.</p></div>
     <div class="modal-acts">
       ${LIVE.has(p.slug) ? `<a class="btn-primary" href="${liveUrl(p)}" style="font-size:.81rem;padding:9px 18px">View project →</a>` : ''}
       <a class="btn-primary" href="${GH}/${p.slug}" target="_blank" rel="noopener" style="font-size:.81rem;padding:9px 18px">View on GitHub →</a>

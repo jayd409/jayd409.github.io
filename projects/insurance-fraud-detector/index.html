@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Fraud Detector · Jay Desai</title>
+<meta name="description" content="Most insurance claims are honest, which makes the few fraudulent ones hard to spot. This model scores every claim for fraud risk so investigators can focus their time on the claims most worth a second look.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insurance Fraud Detector · Jay Desai">
+<meta property="og:description" content="Most insurance claims are honest, which makes the few fraudulent ones hard to spot. This model scores every claim for fraud risk so investigators can focus their time on the claims most worth a second look.">
+<meta property="og:image" content="https://jayd409.github.io/projects/insurance-fraud-detector/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/insurance-fraud-detector/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #EF4444; --accent-dim: #EF444422; --accent-line: #EF444455; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 13 / 24</span></div>
+      <h1>Insurance Fraud Detector</h1>
+      <p class="lede">Most insurance claims are honest, which makes the few fraudulent ones hard to spot. This model scores every claim for fraud risk so investigators can focus their time on the claims most worth a second look.</p>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/insurance-fraud-detector" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Fraud Rate by Policy Type" width="1200" height="800">
+      <figcaption>Fraud Rate by Policy Type</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which insurance claims are most likely to be fraudulent and worth investigating?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">12.4%</div><div class="kpi-lbl">Fraud Rate</div></div><div class="kpi"><div class="kpi-val">0.889</div><div class="kpi-lbl">Test AUC</div></div><div class="kpi"><div class="kpi-val">34.0%</div><div class="kpi-lbl">Precision</div></div><div class="kpi"><div class="kpi-val">81.1%</div><div class="kpi-lbl">Recall</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Uses claim amount, reporting delay, prior claims, policy tenure, witnesses, repair-estimate ratio, attorney involvement and police report.</li><li>Trains a class-balanced logistic regression (fraud is rare) on 80% of claims and evaluates on the held-out 20%.</li><li>Groups claims into risk bands and checks the actual fraud rate in each band.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>8,000 claims with a 12.4% fraud rate.</li><li>Test AUC 0.889; the model flags 81.1% of fraudulent claims, and 34.0% of flagged claims are fraud (versus 12.4% overall).</li><li>The &quot;Very High&quot; risk band has an actual fraud rate of 58.9%; the &quot;Low&quot; band has 1.7%.</li><li>Health policies have the highest fraud rate (17.2%).</li></ul>
+      <p class="data-note"><strong>Data:</strong> Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Under the hood</h2>
+    <p class="hint">Python from <code>src/model.py</code> in the repository.</p>
+    <pre class="code"><code>def train(X, y, lr=0.05, epochs=2000, balanced=True):
+    &quot;&quot;&quot;Train logistic regression with gradient descent.
+
+    Fraud is rare, so by default each class gets equal total weight
+    (class-balanced loss); otherwise the model learns to predict &quot;legitimate&quot;
+    for everything.
+    &quot;&quot;&quot;
+    Xb = np.column_stack([np.ones(len(X)), X])
+    w = np.zeros(Xb.shape[1])
+    if balanced:
+        pos = y.mean()
+        sw = np.where(y == 1, 0.5 / pos, 0.5 / (1 - pos))
+    else:
+        sw = np.ones(len(y))
+    for _ in range(epochs):
+        w -= lr * Xb.T @ (sw * (sigmoid(Xb @ w) - y)) / len(y)
+    return w</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Fraud Rate by Policy Type" loading="lazy"><figcaption>Fraud Rate by Policy Type</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Claim Amount Distribution" loading="lazy"><figcaption>Claim Amount Distribution</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Prior Claims vs Fraud" loading="lazy"><figcaption>Prior Claims vs Fraud</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Days to Report vs Fraud" loading="lazy"><figcaption>Days to Report vs Fraud</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Risk Score Distribution" loading="lazy"><figcaption>Risk Score Distribution</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/insurance-fraud-detector.git
+cd insurance-fraud-detector
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../hr-attrition-dashboard/"><span>← Previous</span>HR Attrition Dashboard</a>
+    <a href="../inventory-demand-forecaster/" class="next"><span>Next →</span>Inventory Demand Forecaster</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manchester United Performance Analytics · Jay Desai</title>
+<meta name="description" content="Four seasons of real Manchester United Premier League results, broken down by season, venue, opponent and half-time position, to see what separated the good years from the frustrating ones.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manchester United Performance Analytics · Jay Desai">
+<meta property="og:description" content="Four seasons of real Manchester United Premier League results, broken down by season, venue, opponent and half-time position, to see what separated the good years from the frustrating ones.">
+<meta property="og:image" content="https://jayd409.github.io/projects/manchester-united-analytics/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/manchester-united-analytics/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #DA291C; --accent-dim: #DA291C22; --accent-line: #DA291C55; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Sports Analytics</span><span class="num">Project 22 / 24</span></div>
+      <h1>Manchester United Performance Analytics</h1>
+      <p class="lede">Four seasons of real Manchester United Premier League results, broken down by season, venue, opponent and half-time position, to see what separated the good years from the frustrating ones.</p>
+      <div class="stack"><span>Python</span><span>pandas</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/manchester-united-analytics" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Points by Season" width="1200" height="800">
+      <figcaption>Points by Season</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>What separated Manchester United&#x27;s better Premier League seasons from the weaker ones between 2020-21 and 2023-24?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">152</div><div class="kpi-lbl">Matches Analysed</div></div><div class="kpi"><div class="kpi-val">2022-23 (75 pts)</div><div class="kpi-lbl">Best Season</div></div><div class="kpi"><div class="kpi-val">1.76</div><div class="kpi-lbl">Points per Game</div></div><div class="kpi"><div class="kpi-val">80%</div><div class="kpi-lbl">Won After Leading at Half-Time</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Extracts all 152 Manchester United league matches from openfootball&#x27;s public-domain results (scripts/build_dataset.py).</li><li>Loads them into SQLite and analyses season records, home vs away form, half-time position and opponents with SQL.</li><li>Plots a rolling ten-match points-per-game form line across all four seasons.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>Points by season: 74 (2020-21), 58 (2021-22), 75 (2022-23) and 60 (2023-24).</li><li>Home win rate 57.9% versus 44.7% away.</li><li>When leading at half-time, United won 40 of 50 matches; when trailing they won 8 of 38.</li><li>Against Big Six rivals they averaged 1.13 points per game, against 1.98 versus the rest of the league.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Real match results from openfootball (https://github.com/openfootball/england), public domain. Eleven matches have no half-time score in the source and are excluded from the half-time analysis.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Under the hood</h2>
+    <p class="hint">SQL query from <code>main.py</code> in the repository.</p>
+    <pre class="code"><code>SELECT CASE WHEN ht_goals_for &gt; ht_goals_against THEN &#x27;Leading&#x27;
+            WHEN ht_goals_for = ht_goals_against THEN &#x27;Level&#x27;
+            ELSE &#x27;Trailing&#x27; END AS at_half_time,
+       COUNT(*) AS matches,
+       SUM(result = &#x27;W&#x27;) AS won, SUM(result = &#x27;D&#x27;) AS drew, SUM(result = &#x27;L&#x27;) AS lost,
+       ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game
+FROM matches
+WHERE ht_goals_for IS NOT NULL
+GROUP BY at_half_time ORDER BY points_per_game DESC</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/match_log.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>season</th><th>date</th><th>matchday</th><th>venue</th><th>opponent</th><th>goals_for</th><th>goals_against</th></tr></thead><tbody><tr><td>2020-21</td><td>2020-09-19</td><td>2</td><td>Home</td><td>Crystal Palace</td><td>1</td><td>3</td></tr><tr><td>2020-21</td><td>2020-09-26</td><td>3</td><td>Away</td><td>Brighton &amp; Hove Albion</td><td>3</td><td>2</td></tr><tr><td>2020-21</td><td>2020-10-04</td><td>4</td><td>Home</td><td>Tottenham Hotspur</td><td>1</td><td>6</td></tr><tr><td>2020-21</td><td>2020-10-17</td><td>5</td><td>Away</td><td>Newcastle United</td><td>4</td><td>1</td></tr><tr><td>2020-21</td><td>2020-10-24</td><td>6</td><td>Home</td><td>Chelsea</td><td>0</td><td>0</td></tr><tr><td>2020-21</td><td>2020-11-01</td><td>7</td><td>Home</td><td>Arsenal</td><td>0</td><td>1</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Points by Season" loading="lazy"><figcaption>Points by Season</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Goals Scored vs Conceded" loading="lazy"><figcaption>Goals Scored vs Conceded</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Rolling Form" loading="lazy"><figcaption>Rolling Form</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Home vs Away" loading="lazy"><figcaption>Home vs Away</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="Half-Time vs Full-Time" loading="lazy"><figcaption>Half-Time vs Full-Time</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Record by Opponent" loading="lazy"><figcaption>Record by Opponent</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/manchester-united-analytics.git
+cd manchester-united-analytics
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../supplier-risk-scorecard/"><span>← Previous</span>Supplier Risk Scorecard</a>
+    <a href="../f1-race-strategy-analyzer/" class="next"><span>Next →</span>Formula 1 Race Strategy Analyzer</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>

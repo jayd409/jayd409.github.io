@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Churn Prediction · Jay Desai</title>
+<meta name="description" content="Losing a customer costs far more than keeping one. This model ranks every customer by how likely they are to leave, explains what drives that risk, and gives the retention team a prioritised list to call first.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Customer Churn Prediction · Jay Desai">
+<meta property="og:description" content="Losing a customer costs far more than keeping one. This model ranks every customer by how likely they are to leave, explains what drives that risk, and gives the retention team a prioritised list to call first.">
+<meta property="og:image" content="https://jayd409.github.io/projects/customer-churn-prediction/charts/01.png">
+<meta property="og:url" content="https://jayd409.github.io/projects/customer-churn-prediction/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root { --accent: #F59E0B; --accent-dim: #F59E0B22; --accent-line: #F59E0B55; }</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-back" href="../../#projects">← All projects</a>
+  <a class="top-name" href="../../">Jay Desai</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="crumbs"><span class="badge">Machine Learning</span><span class="num">Project 04 / 24</span></div>
+      <h1>Customer Churn Prediction</h1>
+      <p class="lede">Losing a customer costs far more than keeping one. This model ranks every customer by how likely they are to leave, explains what drives that risk, and gives the retention team a prioritised list to call first.</p>
+      <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span></div>
+      <div class="actions">
+        <a class="btn primary" href="dashboard.html" target="_blank" rel="noopener">Open live dashboard ↗</a>
+        <a class="btn" href="https://github.com/jayd409/customer-churn-prediction" target="_blank" rel="noopener">View source code ↗</a>
+        
+      </div>
+    </div>
+    <figure class="hero-fig" data-zoom="0">
+      <img src="charts/01.png" alt="Risk Segments" width="1200" height="800">
+      <figcaption>Risk Segments</figcaption>
+    </figure>
+  </section>
+
+  <section class="question">
+    <div class="label">The business question</div>
+    <p>Which customers are most likely to cancel, and what drives that risk?</p>
+  </section>
+
+  <section class="kpis" aria-label="Headline results">
+    <div class="kpi"><div class="kpi-val">4,000</div><div class="kpi-lbl">Total Customers</div></div><div class="kpi"><div class="kpi-val">20.7%</div><div class="kpi-lbl">Churn Rate</div></div><div class="kpi"><div class="kpi-val">0.754</div><div class="kpi-lbl">Test AUC</div></div><div class="kpi"><div class="kpi-val">39%</div><div class="kpi-lbl">Churners in Top-20% Risk List</div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Approach</h2>
+      <ol class="steps"><li>Engineers features from plan, tenure, contract value, usage, support tickets, NPS and payment delays.</li><li>Trains a logistic regression from scratch (NumPy gradient descent) on 80% of customers and evaluates on the held-out 20%.</li><li>Ranks every customer by churn probability and assigns risk tiers by rank (top 10% High, next 20% Medium).</li><li>Uses SQL to profile churn by plan, tenure band and churned-vs-retained behaviour.</li></ol>
+    </div>
+    <div>
+      <h2>Key results</h2>
+      <ul class="feats"><li>4,000 customers with a 20.7% churn rate.</li><li>Test AUC 0.754. The riskiest 20% of test customers contain 39% of all churners, and 38% of that list churns, about twice the base rate.</li><li>Churn is concentrated in the Starter plan (35.0%) versus Pro (7.4%) and Enterprise (3.3%).</li><li>Customers in their first year churn at 35.3%, versus 4.5% after three years.</li><li>Accuracy at a 0.5 cut-off is not used as a headline metric: with this class balance it is no better than always predicting &quot;stays&quot;.</li></ul>
+      <p class="data-note"><strong>Data:</strong> Simulated with a fixed random seed, so every run produces identical results.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Under the hood</h2>
+    <p class="hint">Python from <code>src/model.py</code> in the repository.</p>
+    <pre class="code"><code>def train_model(X, y, lr=0.1, epochs=3000):
+    &quot;&quot;&quot;Logistic regression from scratch (batch gradient descent).
+
+    Features are standardised with the training-set mean and std; the same
+    scaling is applied at prediction time.
+    &quot;&quot;&quot;
+    mean = X.mean(axis=0)
+    std = X.std(axis=0) + 1e-8
+    Xb = _with_bias((X - mean) / std)
+    theta = np.zeros(Xb.shape[1])
+    m = len(y)
+
+    for _ in range(epochs):
+        h = sigmoid(Xb @ theta)
+        grad = (Xb.T @ (h - y)) / m
+        theta -= lr * grad
+
+    return theta, mean, std</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>Sample output</h2>
+    <p class="hint">First rows of <code>outputs/churn_predictions.csv</code>, produced by the code.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>customer_id</th><th>plan</th><th>tenure_months</th><th>contract_value</th><th>logins_per_month</th><th>features_used_pct</th><th>support_tickets</th></tr></thead><tbody><tr><td>CUST-00000</td><td>Pro</td><td>33</td><td>5046</td><td>3</td><td>79.8</td><td>1</td></tr><tr><td>CUST-00001</td><td>Starter</td><td>17</td><td>1183</td><td>9</td><td>31.7</td><td>2</td></tr><tr><td>CUST-00002</td><td>Enterprise</td><td>24</td><td>11042</td><td>5</td><td>95.3</td><td>3</td></tr><tr><td>CUST-00003</td><td>Pro</td><td>20</td><td>2713</td><td>7</td><td>42.8</td><td>1</td></tr><tr><td>CUST-00004</td><td>Starter</td><td>22</td><td>1392</td><td>2</td><td>87.9</td><td>2</td></tr><tr><td>CUST-00005</td><td>Enterprise</td><td>52</td><td>31905</td><td>4</td><td>47</td><td>0</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Charts</h2>
+    <p class="hint">Every chart below is generated by the project's Python code. Click any chart to enlarge it.</p>
+    <div class="gallery"><figure class="g-item" data-zoom="0"><img src="charts/01.png" alt="Risk Segments" loading="lazy"><figcaption>Risk Segments</figcaption></figure><figure class="g-item" data-zoom="1"><img src="charts/02.png" alt="Feature Importance" loading="lazy"><figcaption>Feature Importance</figcaption></figure><figure class="g-item" data-zoom="2"><img src="charts/03.png" alt="Churn Probability" loading="lazy"><figcaption>Churn Probability</figcaption></figure><figure class="g-item" data-zoom="3"><img src="charts/04.png" alt="Churn by Plan" loading="lazy"><figcaption>Churn by Plan</figcaption></figure><figure class="g-item" data-zoom="4"><img src="charts/05.png" alt="NPS vs Churn" loading="lazy"><figcaption>NPS vs Churn</figcaption></figure><figure class="g-item" data-zoom="5"><img src="charts/06.png" alt="Tenure vs Churn" loading="lazy"><figcaption>Tenure vs Churn</figcaption></figure></div>
+    <a class="btn primary wide" href="dashboard.html" target="_blank" rel="noopener">See the full interactive dashboard ↗</a>
+  </section>
+
+  <section class="block">
+    <h2>Run it yourself</h2>
+    <pre class="code"><code>git clone https://github.com/jayd409/customer-churn-prediction.git
+cd customer-churn-prediction
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="hint">The script rebuilds the SQLite database, the charts and the dashboard in <code>outputs/</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="../bank-process-automation-dashboard/"><span>← Previous</span>Bank Process Automation Dashboard</a>
+    <a href="../email-campaign-analytics/" class="next"><span>Next →</span>Email Campaign Analytics</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>Jay Desai</div>
+  <div class="foot-links">
+    <a href="mailto:desai.p.jay@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jaypankajdesai" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/jayd409" target="_blank" rel="noopener">GitHub</a>
+    <a href="../../#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="Previous chart">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" aria-label="Next chart">›</button>
+</div>
+<script src="../project.js"></script>
+</body>
+</html>
